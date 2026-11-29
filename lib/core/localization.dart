@@ -346,6 +346,8 @@ class AppLocale {
   String get noSpendingLastMonth => _get('noSpendingLastMonth');
   String get biggestIncrease => _get('biggestIncrease');
   String get noIncrease => _get('noIncrease');
+  String get dailySpending => _get('dailySpending');
+  String get busiestDay => _get('busiestDay');
   String get yearlyOverview => _get('yearlyOverview');
   String get yearTotal => _get('yearTotal');
   String get averagePerMonth => _get('averagePerMonth');
@@ -540,9 +542,9 @@ const List<AppLocale> appLocales = [
           'Hisaab Kitaab is built by Malik Ali Raza — a Flutter & Web Developer and Software Engineering student at Riphah International University, Sahiwal. He builds real apps people actually use, with clean architecture, and is open to internships and freelance work.',
       'aboutPrivacy':
           'Privacy: your budgets, expenses and loans are stored only on this device. Hisaab Kitaab never uploads your financial data anywhere.',
-      'whatsNew': "What's new in v7.12",
+      'whatsNew': "What's new in v7.13",
       'whatsNewText':
-          '• Expense notes — add an optional note to any expense, see it on its detail page, search it, and find it in the CSV export',
+          '• Spending by day — this month as a daily bar chart on the Summary page, with the busiest day named under it',
       'paymentTime': 'Payment time',
       'history': 'History',
       'editBudget': 'Edit budget',
@@ -695,6 +697,8 @@ const List<AppLocale> appLocales = [
       'lowestMonth': 'Lowest month',
       'noSpendingThisYear': 'No spending recorded this year yet.',
       'monthsWithSpending': 'Spending in {n} of 12 months',
+      'dailySpending': 'Spending by day',
+      'busiestDay': 'Busiest day',
       'duplicate': 'Duplicate',
       'expenseDuplicated': 'Expense duplicated for today.',
       'noteLabel': 'Note (optional)',
@@ -890,9 +894,9 @@ const List<AppLocale> appLocales = [
           'حساب کتاب ملک علی رضا نے بنائی ہے — ایک Flutter اور Web Developer اور Riphah International University, Sahiwal میں Software Engineering کے طالب علم۔ وہ صاف architecture کے ساتھ حقیقی ایپس بناتے ہیں جو لوگ واقعی استعمال کرتے ہیں، اور انٹرنشپ اور فری لانس کام کے لیے دستیاب ہیں۔',
       'aboutPrivacy':
           'رازداری: آپ کے بجٹ، خرچے اور قرض صرف اس آلے پر محفوظ ہوتے ہیں۔ حساب کتاب آپ کا مالی ڈیٹا کہیں بھی نہیں بھیجتا۔',
-      'whatsNew': 'v7.12 میں نیا کیا ہے',
+      'whatsNew': 'v7.13 میں نیا کیا ہے',
       'whatsNewText':
-          '• خرچے پر نوٹ — کسی بھی خرچے کے ساتھ اختیاری نوٹ لکھیں، اس کی تفصیل میں دیکھیں، تلاش کریں، اور CSV میں بھی پائیں',
+          '• روزانہ خرچ — اس مہینے کا روزانہ بار چارٹ خلاصہ صفحے پر، نیچے سب سے زیادہ خرچ والے دن کے ساتھ',
       'paymentTime': 'ادائیگی کا وقت',
       'history': 'تاریخ',
       'editBudget': 'بجٹ بدلیں',
@@ -1044,6 +1048,8 @@ const List<AppLocale> appLocales = [
       'lowestMonth': 'سب سے کم خرچ والا مہینہ',
       'noSpendingThisYear': 'اس سال ابھی کوئی خرچ درج نہیں ہوا۔',
       'monthsWithSpending': '12 میں سے {n} مہینوں میں خرچ ہوا',
+      'dailySpending': 'روزانہ خرچ',
+      'busiestDay': 'سب سے زیادہ خرچ والا دن',
       'duplicate': 'نقل بنائیں',
       'expenseDuplicated': 'خرچہ آج کی تاریخ کے ساتھ دوبارہ شامل کر دیا گیا۔',
       'noteLabel': 'نوٹ (اختیاری)',
