@@ -26,6 +26,7 @@ import 'budget_detail_screen.dart' show shortDate;
 import 'cashflow_predictor.dart';
 import 'category_chart.dart';
 import 'category_style.dart';
+import 'daily_spending_chart.dart';
 import 'expense_detail_screen.dart';
 import 'month_comparison_card.dart';
 import 'monthly_report_screen.dart';
@@ -531,6 +532,12 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
           // Yearly overview (v7.7): this calendar year at a
           // glance — total, average, highest and lowest months.
           YearlyOverviewCard(
+            store: store,
+            expenses: scopedExpenses,
+          ),
+          // Daily spending (v7.13): this month day by day,
+          // with the busiest day — scoped to this budget.
+          DailySpendingChartCard(
             store: store,
             expenses: scopedExpenses,
           ),
