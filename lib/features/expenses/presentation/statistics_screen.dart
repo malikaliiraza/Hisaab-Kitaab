@@ -24,6 +24,7 @@ import '../data/expense_store.dart';
 import 'add_expense_screen.dart';
 import 'budget_detail_screen.dart' show shortDate;
 import 'cashflow_predictor.dart';
+import 'category_cap_breakdown.dart';
 import 'category_chart.dart';
 import 'category_style.dart';
 import 'daily_spending_chart.dart';
@@ -540,6 +541,16 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
           DailySpendingChartCard(
             store: store,
             expenses: scopedExpenses,
+          ),
+          // Category caps at a glance (v7.14): this month's
+          // spend per category against its monthly cap —
+          // scoped to this budget.
+          CategoryCapBreakdownCard(
+            store: store,
+            expenses: scopedExpenses,
+            caps: store.categoryCaps
+                .where((c) => c.budgetId == (scopedBudget?.id ?? ''))
+                .toList(),
           ),
         ],
       );
