@@ -22,6 +22,7 @@ import '../models/expense.dart';
 import 'add_expense_screen.dart';
 import 'budget_screen.dart';
 import 'category_cap_sheet.dart';
+import 'csv_import_screen.dart';
 import 'expense_detail_screen.dart';
 import 'statistics_screen.dart';
 
@@ -449,6 +450,20 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                     iconColor: const Color(0xFF3730A3),
                     onTap: () => openDetails(2),
                   ),
+                  _actionRow(
+                    context: context,
+                    label: strings.importCsv,
+                    icon: Icons.file_upload,
+                    tint: const Color(0xFFE0F2FE),
+                    iconColor: const Color(0xFF0369A1),
+                    onTap: () {
+                      Navigator.of(context).push(
+                        slideRoute(
+                          CsvImportScreen(budgetId: b.id),
+                      ),
+                    );
+                    },
+                ),
                   const SizedBox(height: 8),
                   SizedBox(
                     height: 48,
