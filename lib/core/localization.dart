@@ -304,13 +304,13 @@ class AppLocale {
   String get chooseCsvFile => _get('chooseCsvFile');
   String get csvImportInfo => _get('csvImportInfo');
   String csvReadyToImport(int count) =>
-        _get('csvReadyToImport').replaceAll('{count}', count.toString();
+        _get('csvReadyToImport').replaceAll('{count}', count.toString());
   String csvSkippedRows(int count) =>
-      _get('csvSkippedRows').replaceAll('{count}', count.toString();
+      _get('csvSkippedRows').replaceAll('{count}', count.toString());
   String csvImportButton(int count) =>
-      _get('csvImportButton').replaceAll('{count}', count.toString();
+      _get('csvImportButton').replaceAll('{count}', count.toString());
   String csvImported(int count) =>
-      _get('csvImported').replaceAll('{count}', count.toString();
+      _get('csvImported').replaceAll('{count}', count.toString());
   String get csvNotACsv => _get('csvNotACsv');
   String get csvCouldNotRead => _get('csvCouldNotRead');
   String get csvChooseDifferent => _get('csvChooseDifferent');
