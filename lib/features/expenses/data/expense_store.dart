@@ -1839,6 +1839,21 @@ class ExpenseStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Import expenses parsed from a CSV file (v7.15): the
+  /// parser already resolved each row's budget and skipped
+  /// duplicates, so the ids and budgetIds are kept exactly
+  /// as parsed — nothing is restamped. The rows land at the
+  /// front of the list in file order. Returns how many were
+  /// inserted (0 when there is nothing to import, or no
+  /// budget to import into).
+  Future<int> importExpenses(List<Expense> expenses) async {
+    if (expenses.isEmpty || !hasBudget) return 0;
+    _expenses.insertAll(0, expenses);
+    await _save();
+    notifyListeners();
+    return expenses.length;
+  }
+  
   /// Copy an expense as a new one dated today (v7.7) — the
   /// "Duplicate" action on the expense detail screen. Same
   /// title, amount, category and note (v7.12), a fresh id,
