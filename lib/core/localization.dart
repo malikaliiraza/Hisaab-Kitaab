@@ -296,6 +296,31 @@ class AppLocale {
   String get importSuccess => _get('importSuccess');
   String get importFailed => _get('importFailed');
   String get backupInfo => _get('backupInfo');
+  // CSV expense import (v7.15): the matching half of the
+  // CSV export — bring expenses back from a spreadsheet or
+  // an earlier export, with a preview of skipped rows.
+  String get importCsv => _get('importCsv');
+  String get csvImportTitle => _get('csvImportTitle');
+  String get chooseCsvFile => _get('chooseCsvFile');
+  String get csvImportInfo => _get('csvImportInfo');
+  String csvReadyToImport(int count) =>
+        _get('csvReadyToImport').replaceAll('{count}', count.toString();
+  String csvSkippedRows(int count) =>
+      _get('csvSkippedRows').replaceAll('{count}', count.toString();
+  String csvImportButton(int count) =>
+      _get('csvImportButton').replaceAll('{count}', count.toString();
+  String csvImported(int count) =>
+      _get('csvImported').replaceAll('{count}', count.toString();
+  String get csvNotACsv => _get('csvNotACsv');
+  String get csvCouldNotRead => _get('csvCouldNotRead');
+  String get csvChooseDifferent => _get('csvChooseDifferent');
+  String get csvNoRows => _get('csvNoRows');
+  String get csvSkipWrongColumns => _get('csvSkipWrongColumns');
+  String get csvSkipEmptyTitle => _get('csvSkipEmptyTitle');
+  String get csvSkipBadDate => _get('csvSkipBadDate');
+  String get csvSkipBadAmount => _get('csvSkipBadAmount');
+  String get csvSkipUnknownCategory => _get('csvSkipUnknownCategory');
+  String get csvSkipAlreadyImported => _get('csvSkipAlreadyImported');
   String get savingsGoals => _get('savingsGoals');
   String get addGoal => _get('addGoal');
   String get editGoal => _get('editGoal');
@@ -543,9 +568,9 @@ const List<AppLocale> appLocales = [
           'Hisaab Kitaab is built by Malik Ali Raza — a Flutter & Web Developer and Software Engineering student at Riphah International University, Sahiwal. He builds real apps people actually use, with clean architecture, and is open to internships and freelance work.',
       'aboutPrivacy':
           'Privacy: your budgets, expenses and loans are stored only on this device. Hisaab Kitaab never uploads your financial data anywhere.',
-      'whatsNew': "What's new in v7.14",
+      'whatsNew': "What's new in v7.15",
       'whatsNewText':
-          '• Caps at a glance — this month’s spend per category against its monthly cap, on the Summary page, with over-cap categories flagged in red',
+          '• CSV import — bring expenses back from a spreadsheet or an earlier export, with a preview that shows every skipped row and why',
       'paymentTime': 'Payment time',
       'history': 'History',
       'editBudget': 'Edit budget',
@@ -896,9 +921,9 @@ const List<AppLocale> appLocales = [
           'حساب کتاب ملک علی رضا نے بنائی ہے — ایک Flutter اور Web Developer اور Riphah International University, Sahiwal میں Software Engineering کے طالب علم۔ وہ صاف architecture کے ساتھ حقیقی ایپس بناتے ہیں جو لوگ واقعی استعمال کرتے ہیں، اور انٹرنشپ اور فری لانس کام کے لیے دستیاب ہیں۔',
       'aboutPrivacy':
           'رازداری: آپ کے بجٹ، خرچے اور قرض صرف اس آلے پر محفوظ ہوتے ہیں۔ حساب کتاب آپ کا مالی ڈیٹا کہیں بھی نہیں بھیجتا۔',
-      'whatsNew': 'v7.14 میں نیا کیا ہے',
+      'whatsNew': 'v7.15 میں نیا کیا ہے',
       'whatsNewText':
-          '• ایک نظر میں حدود — اس مہینے ہر زمرے کا خرچ اس کی ماہانہ حد کے مقابلے میں، خلاصہ صفحے پر، حد سے زیادہ خرچ سرخ رنگ میں نمایاں',
+          '• CSV درآمد — کسی اسپریڈشیٹ یا پرانی ایکسپورٹ سے اخراجات واپس لائیں، پیش نظارہ کے ساتھ جو ہر چھوڑی گئی قطار اور اس کی وجہ دکھاتا ہے',
       'paymentTime': 'ادائیگی کا وقت',
       'history': 'تاریخ',
       'editBudget': 'بجٹ بدلیں',
