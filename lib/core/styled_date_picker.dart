@@ -118,6 +118,7 @@ class _FixedCalendarDialogState extends State<_FixedCalendarDialog> {
     final isUrdu =
         Localizations.localeOf(context).languageCode == 'ur';
         final accent = isDark ? CashWiseTheme.camelSoft : CashWiseTheme.camel;
+    final today = DateTime.now();
     final todayDay = DateTime(today.year, today.month, today.day);
     const monthNames = [
       'January',
