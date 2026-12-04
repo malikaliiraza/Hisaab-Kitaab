@@ -36,9 +36,7 @@ class LoanLedgerHomeScreen extends StatelessWidget {
     required VoidCallback onAdd,
   }) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondary = isDark
-        ? CashWiseTheme.darkSecondaryText
-        : CashWiseTheme.secondaryText;
+    final secondary = isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe;
     return Expanded(
       child: Card(
         margin: EdgeInsets.zero,
@@ -151,9 +149,7 @@ class LoanLedgerHomeScreen extends StatelessWidget {
               ),
               Icon(
                 Icons.chevron_right,
-                color: isDark
-                    ? CashWiseTheme.darkSecondaryText
-                    : CashWiseTheme.secondaryText,
+                color: isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe,
               ),
             ],
           ),
@@ -170,16 +166,13 @@ class LoanLedgerHomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = context.watch<ExpenseStore>();
     final strings = store.strings;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final net = store.totalLentOutstanding -
-        store.totalBorrowedOutstanding;
-    final netText =
-        '${net < 0 ? '-' : ''}${store.formatAmount(net.abs())}';
+    final net = store.totalLentOutstanding - store.totalBorrowedOutstanding;
+    final netText = '${net < 0 ? '-' : ''}${store.formatAmount(net.abs())}';
 
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.udhar),
       ),
@@ -209,13 +202,11 @@ class LoanLedgerHomeScreen extends StatelessWidget {
                           const SizedBox(height: 12),
                           _summaryRow(
                             strings.moneyLent,
-                            store.formatAmount(
-                                store.totalLentOutstanding),
+                            store.formatAmount(store.totalLentOutstanding),
                           ),
                           _summaryRow(
                             strings.moneyBorrowed,
-                            store.formatAmount(
-                                store.totalBorrowedOutstanding),
+                            store.formatAmount(store.totalBorrowedOutstanding),
                           ),
                           _summaryRow(strings.netBalance, netText),
                         ],
@@ -238,16 +229,14 @@ class LoanLedgerHomeScreen extends StatelessWidget {
                         context: context,
                         label: strings.moneyLent,
                         icon: Icons.call_received,
-                        tint: Theme.of(context).brightness ==
-                                Brightness.dark
+                        tint: Theme.of(context).brightness == Brightness.dark
                             ? const Color(0xFF14532D)
                             : const Color(0xFFECFDF5),
-                        iconColor: Theme.of(context).brightness ==
-                                Brightness.dark
-                            ? const Color(0xFF86EFAC)
-                            : const Color(0xFF047857),
-                        amount: store.formatAmount(
-                            store.totalLentOutstanding),
+                        iconColor:
+                            Theme.of(context).brightness == Brightness.dark
+                                ? const Color(0xFF86EFAC)
+                                : const Color(0xFF047857),
+                        amount: store.formatAmount(store.totalLentOutstanding),
                         count:
                             '${store.udharEntries.where((e) => e.isLent && !e.settled).length} ${strings.people}',
                         addLabel: strings.addReceivable,
@@ -271,16 +260,15 @@ class LoanLedgerHomeScreen extends StatelessWidget {
                         context: context,
                         label: strings.moneyBorrowed,
                         icon: Icons.call_made,
-                        tint: Theme.of(context).brightness ==
-                                Brightness.dark
+                        tint: Theme.of(context).brightness == Brightness.dark
                             ? const Color(0xFF451A03)
-                            : const Color(0xFFF5F2EB),
-                        iconColor: Theme.of(context).brightness ==
-                                Brightness.dark
-                            ? const Color(0xFFFCD34D)
-                            : const Color(0xFFB45309),
-                        amount: store.formatAmount(
-                            store.totalBorrowedOutstanding),
+                            : CashWiseTheme.cream,
+                        iconColor:
+                            Theme.of(context).brightness == Brightness.dark
+                                ? const Color(0xFFFCD34D)
+                                : const Color(0xFFB45309),
+                        amount:
+                            store.formatAmount(store.totalBorrowedOutstanding),
                         count:
                             '${store.udharEntries.where((e) => !e.isLent && !e.settled).length} ${strings.people}',
                         addLabel: strings.addPayable,
@@ -306,12 +294,8 @@ class LoanLedgerHomeScreen extends StatelessWidget {
                     context: context,
                     label: strings.details,
                     icon: Icons.bar_chart,
-                    tint: isDark
-                        ? const Color(0xFF2E1065)
-                        : const Color(0xFFF5F3FF),
-                    iconColor: isDark
-                        ? const Color(0xFFC4B5FD)
-                        : const Color(0xFF6D28D9),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () {
                       Navigator.of(context).push(
                         slideRoute(const UdharScreen()),
@@ -322,12 +306,8 @@ class LoanLedgerHomeScreen extends StatelessWidget {
                     context: context,
                     label: strings.summary,
                     icon: Icons.summarize,
-                    tint: isDark
-                        ? const Color(0xFF1E1B4B)
-                        : const Color(0xFFE0E7FF),
-                    iconColor: isDark
-                        ? const Color(0xFFA5B4FC)
-                        : const Color(0xFF3730A3),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () {
                       Navigator.of(context).push(
                         slideRoute(

@@ -23,7 +23,7 @@ class ThemeSlider extends StatelessWidget {
     final strings = store.strings;
     // Inactive side follows the theme, so it reads in both modes.
     final inactiveColor =
-        isDark ? CashWiseTheme.darkSecondaryText : CashWiseTheme.secondaryText;
+        isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe;
 
     Widget option(bool dark, String label, IconData icon, bool active) {
       return Expanded(
@@ -41,13 +41,17 @@ class ThemeSlider extends StatelessWidget {
                 Icon(
                   icon,
                   size: 14,
-                  color: active ? Colors.white : inactiveColor,
+                  color: active
+                      ? CashWiseTheme.primaryButtonFg(context)
+                      : inactiveColor,
                 ),
                 const SizedBox(width: 4),
                 Text(
                   label,
                   style: TextStyle(
-                    color: active ? Colors.white : inactiveColor,
+                    color: active
+                        ? CashWiseTheme.primaryButtonFg(context)
+                        : inactiveColor,
                     fontSize: 12,
                   ),
                 ),
@@ -61,18 +65,15 @@ class ThemeSlider extends StatelessWidget {
     return Container(
       height: 32,
       decoration: BoxDecoration(
-        // Track follows the selected theme: pearl tint in light
-        // mode, teal-dark in dark mode.
-        color: isDark
-            ? const Color(0xFF155E5E)
-            : CashWiseTheme.accentSoft,
+        // Track follows the selected theme: subtle cream in
+        // light mode, warm espresso in dark mode.
+        color: isDark ? CashWiseTheme.espressoCard : CashWiseTheme.creamDeep,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Stack(
         children: [
           AnimatedAlign(
-            alignment:
-                isDark ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: isDark ? Alignment.centerRight : Alignment.centerLeft,
             duration: const Duration(milliseconds: 250),
             curve: Curves.easeOut,
             child: FractionallySizedBox(
@@ -80,20 +81,10 @@ class ThemeSlider extends StatelessWidget {
               heightFactor: 1,
               child: Container(
                 decoration: BoxDecoration(
-                  // Teal pill in both themes.
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF0C4444), Color(0xFF0F766E)],
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                  ),
+                  // Flat camel pill in both themes — no gradient,
+                  // no shadow.
+                  color: CashWiseTheme.primaryButtonBg(context),
                   borderRadius: BorderRadius.circular(14),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x1F0C4444),
-                      blurRadius: 6,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
                 ),
               ),
             ),

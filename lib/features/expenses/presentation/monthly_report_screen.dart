@@ -52,7 +52,7 @@ class MonthlyReportScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.monthlyReport),
       ),

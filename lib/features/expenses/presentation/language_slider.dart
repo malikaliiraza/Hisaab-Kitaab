@@ -3,16 +3,16 @@
 // A small, professional sliding switch between English and اردو:
 // one pill that glides from one side to the other when tapped.
 // The labels are styled — English in letterspaced type, اردو in
-// Nastaliq — and the pill is theme-aware: teal in light mode,
-// navy in dark mode (no blue in light mode). Compact (32px),
-// normal weight. It lives in the AppBar.
+// Nastaliq — and the pill is flat camel (soft camel in dark
+// mode) with dark text. Compact (32px), normal weight. It lives
+// in the AppBar.
 //
 // v7.2: the track AND the inactive label are theme-aware — the
 // old fixed cream track with a slate inactive label left اردو
 // unreadable (white-on-light when the pill sat on the other
 // side). Both options are now clearly readable in light and
-// dark mode: active = white on the teal pill, inactive = the
-// theme's main text colour on the theme's track.
+// dark mode: active = dark text on the camel pill, inactive =
+// the theme's main text colour on the theme's track.
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -49,7 +49,8 @@ class LanguageSlider extends StatelessWidget {
     }
 
     TextStyle labelStyle(bool active) => TextStyle(
-          color: active ? Colors.white : inactiveColor,
+          color:
+              active ? CashWiseTheme.primaryButtonFg(context) : inactiveColor,
           fontSize: 12,
         );
 
@@ -69,17 +70,14 @@ class LanguageSlider extends StatelessWidget {
       height: 32,
       decoration: BoxDecoration(
         // Track follows the theme, like the theme slider:
-        // pearl tint in light mode, teal-dark in dark mode.
-        color: isDark
-            ? const Color(0xFF155E5E)
-            : CashWiseTheme.accentSoft,
+        // subtle cream in light mode, warm espresso in dark mode.
+        color: isDark ? CashWiseTheme.espressoCard : CashWiseTheme.creamDeep,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Stack(
         children: [
           AnimatedAlign(
-            alignment:
-                isUrdu ? Alignment.centerRight : Alignment.centerLeft,
+            alignment: isUrdu ? Alignment.centerRight : Alignment.centerLeft,
             duration: const Duration(milliseconds: 250),
             curve: Curves.easeOut,
             child: FractionallySizedBox(
@@ -87,19 +85,9 @@ class LanguageSlider extends StatelessWidget {
               heightFactor: 1,
               child: Container(
                 decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF0C4444), Color(0xFF0F766E)],
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                  ),
+                  // Flat camel pill, no gradient, no shadow.
+                  color: CashWiseTheme.primaryButtonBg(context),
                   borderRadius: BorderRadius.circular(14),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x1F0C4444),
-                      blurRadius: 6,
-                      offset: Offset(0, 2),
-                    ),
-                  ],
                 ),
               ),
             ),

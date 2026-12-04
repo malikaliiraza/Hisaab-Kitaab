@@ -48,7 +48,6 @@ class UdharDetailSheet extends StatefulWidget {
 }
 
 class _UdharDetailSheetState extends State<UdharDetailSheet> {
-
   Future<void> _changeDueDate(UdharEntry entry) async {
     final store = context.read<ExpenseStore>();
     final picked = await showStyledDatePicker(
@@ -86,9 +85,8 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
     final store = context.read<ExpenseStore>();
     final strings = store.strings;
     final p = entry.payments[paymentIndex];
-    final paidAfter = entry.payments
-        .take(paymentIndex + 1)
-        .fold(0.0, (s, x) => s + x.amount);
+    final paidAfter =
+        entry.payments.take(paymentIndex + 1).fold(0.0, (s, x) => s + x.amount);
     final remainingAfter =
         (entry.amountPkr - paidAfter).clamp(0.0, double.infinity);
     Widget detailRow(String label, String value, {bool isAmount = false}) {
@@ -101,8 +99,8 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
           bold: true,
           labelStyle: TextStyle(
             color: Theme.of(context).brightness == Brightness.dark
-                ? CashWiseTheme.darkSecondaryText
-                : CashWiseTheme.secondaryText,
+                ? CashWiseTheme.taupeLight
+                : CashWiseTheme.taupe,
           ),
         );
       }
@@ -115,8 +113,8 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
               label,
               style: TextStyle(
                 color: Theme.of(context).brightness == Brightness.dark
-                    ? CashWiseTheme.darkSecondaryText
-                    : CashWiseTheme.secondaryText,
+                    ? CashWiseTheme.taupeLight
+                    : CashWiseTheme.taupe,
               ),
             ),
             Flexible(
@@ -197,16 +195,24 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
     );
     final status = entry.dueStatus;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondary = isDark
-        ? CashWiseTheme.darkSecondaryText
-        : CashWiseTheme.secondaryText;
+    final secondary = isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe;
 
     /// Short date, one clean line: "12 Nov 2026".
     String shortDate(DateTime date) {
       if (store.locale.code == 'ur') return store.formatDate(date);
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
       ];
       return '${date.day} ${months[date.month - 1]} ${date.year}';
     }
@@ -329,21 +335,17 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
               store.formatDueTime(entry) ?? strings.noDueDate,
             ),
             row(strings.nextDue, statusText),
-            if (entry.note.isNotEmpty)
-              row(strings.note, entry.note),
+            if (entry.note.isNotEmpty) row(strings.note, entry.note),
             const SizedBox(height: 12),
             Row(
               children: [
                 Expanded(
                   child: OutlinedButton.icon(
                     // Locked once settled: tap Mark pending first.
-                    onPressed: entry.settled
-                        ? null
-                        : () => _changeDueDate(entry),
+                    onPressed:
+                        entry.settled ? null : () => _changeDueDate(entry),
                     icon: Icon(
-                      entry.settled
-                          ? Icons.lock
-                          : Icons.calendar_today,
+                      entry.settled ? Icons.lock : Icons.calendar_today,
                       size: 20,
                     ),
                     label: FittedBox(
@@ -359,13 +361,10 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: OutlinedButton.icon(
-                    onPressed: entry.settled
-                        ? null
-                        : () => _changeDueTime(entry),
+                    onPressed:
+                        entry.settled ? null : () => _changeDueTime(entry),
                     icon: Icon(
-                      entry.settled
-                          ? Icons.lock
-                          : Icons.access_time,
+                      entry.settled ? Icons.lock : Icons.access_time,
                       size: 20,
                     ),
                     label: FittedBox(
@@ -454,7 +453,7 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
                         sheetIconButton(
                           icon: Icons.info_outline,
                           tooltip: strings.details,
-                          color: CashWiseTheme.lightAccent,
+                          color: CashWiseTheme.camel,
                           onPressed: () => _showPaymentDetails(
                             context,
                             entry,
@@ -493,8 +492,7 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
                                 : () async {
                                     final storeRead =
                                         context.read<ExpenseStore>();
-                                    final confirmed =
-                                        await confirmDelete(
+                                    final confirmed = await confirmDelete(
                                       context,
                                       strings,
                                       store.formatAmount(p.amount),
@@ -520,8 +518,7 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
                 Navigator.of(context).push(
                   slideRoute(
                     AddReminderScreen(
-                      initialPerson:
-                          store.displayPerson(entry.person),
+                      initialPerson: store.displayPerson(entry.person),
                       initialAmount: entry.remaining,
                       entryId: entry.id,
                     ),
@@ -547,7 +544,7 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
               children: [
                 Expanded(
                   child: entry.settled
-                      // Solid gold Mark pending, clearly clickable.
+                      // Flat camel Mark pending, clearly clickable.
                       ? GradientButton(
                           label: strings.markPending,
                           onPressed: () {
@@ -584,8 +581,7 @@ class _UdharDetailSheetState extends State<UdharDetailSheet> {
                     onPressed: entry.settled
                         ? null
                         : () async {
-                            final storeRead =
-                                context.read<ExpenseStore>();
+                            final storeRead = context.read<ExpenseStore>();
                             final navigator = Navigator.of(context);
                             final confirmed = await confirmDelete(
                               context,

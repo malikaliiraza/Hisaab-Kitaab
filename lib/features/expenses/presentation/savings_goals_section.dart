@@ -216,7 +216,7 @@ class _GoalCard extends StatelessWidget {
                               AlwaysStoppedAnimation<Color>(
                             goal.isReached
                                 ? CashWiseTheme.success
-                                : CashWiseTheme.lightAccent,
+                                : CashWiseTheme.camel,
                           ),
                         ),
                       ),

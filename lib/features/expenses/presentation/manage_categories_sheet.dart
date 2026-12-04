@@ -243,8 +243,8 @@ class _ManageCategoriesSheetState extends State<_ManageCategoriesSheet> {
                   strings.noCustomCategories,
                   style: TextStyle(
                     color: Theme.of(context).brightness == Brightness.dark
-                        ? CashWiseTheme.darkSecondaryText
-                        : CashWiseTheme.secondaryText,
+                        ? CashWiseTheme.taupeLight
+                        : CashWiseTheme.taupe,
                   ),
                 ),
               )

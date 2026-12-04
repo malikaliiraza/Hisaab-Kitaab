@@ -78,9 +78,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
       final isBudget = r['kind'] == 'budget';
       final note = r['note'] as String? ?? '';
       final isDark = Theme.of(context).brightness == Brightness.dark;
-      final secondary = isDark
-          ? CashWiseTheme.darkSecondaryText
-          : CashWiseTheme.secondaryText;
+      final secondary = isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe;
       // One-line details, amounts in their own right-aligned
       // column: person on top, date/time below, amount aligned.
       final person = r['person'] as String? ?? '';
@@ -96,9 +94,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
             ].join(' • ');
       return Card(
         color: isDue
-            ? (isDark
-                ? const Color(0xFF3D2323)
-                : const Color(0xFFFDECEC))
+            ? (isDark ? const Color(0xFF3D2323) : const Color(0xFFFDECEC))
             : null,
         margin: const EdgeInsets.only(bottom: 8),
         child: Padding(
@@ -113,16 +109,14 @@ class _RemindersScreenState extends State<RemindersScreen> {
                         : const Color(0xFFFEE2E2))
                     : (isDark
                         ? const Color(0xFF451A03)
-                        : const Color(0xFFE3EDE8)),
+                        : CashWiseTheme.creamDeep),
                 foregroundColor: isDue
                     ? CashWiseTheme.danger
                     : (isDark
                         ? const Color(0xFFFCD34D)
                         : const Color(0xFF92400E)),
                 child: Icon(
-                  isBudget
-                      ? Icons.account_balance_wallet
-                      : Icons.handshake,
+                  isBudget ? Icons.account_balance_wallet : Icons.handshake,
                 ),
               ),
               const SizedBox(width: 12),
@@ -189,7 +183,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.reminders),
       ),
@@ -245,10 +239,10 @@ class _RemindersScreenState extends State<RemindersScreen> {
                         child: Text(
                           strings.noReminders,
                           style: TextStyle(
-                            color: Theme.of(context).brightness ==
-                                    Brightness.dark
-                                ? CashWiseTheme.darkSecondaryText
-                                : CashWiseTheme.secondaryText,
+                            color:
+                                Theme.of(context).brightness == Brightness.dark
+                                    ? CashWiseTheme.taupeLight
+                                    : CashWiseTheme.taupe,
                           ),
                         ),
                       ),

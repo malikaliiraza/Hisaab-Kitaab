@@ -88,8 +88,7 @@ class _UdharScreenState extends State<UdharScreen> {
       _noteController.text = entry.note;
       _selectedDate =
           DateTime(entry.date.year, entry.date.month, entry.date.day);
-      _whenTime =
-          TimeOfDay(hour: entry.date.hour, minute: entry.date.minute);
+      _whenTime = TimeOfDay(hour: entry.date.hour, minute: entry.date.minute);
       _dueDate = entry.dueDate;
       _dueTime = entry.dueTimeMinutes == null
           ? null
@@ -190,9 +189,8 @@ class _UdharScreenState extends State<UdharScreen> {
       _whenTime.hour,
       _whenTime.minute,
     );
-    final dueMinutes = _dueTime == null
-        ? null
-        : _dueTime!.hour * 60 + _dueTime!.minute;
+    final dueMinutes =
+        _dueTime == null ? null : _dueTime!.hour * 60 + _dueTime!.minute;
     final editing = widget.entry;
     if (editing != null) {
       await store.updateUdhar(
@@ -231,13 +229,13 @@ class _UdharScreenState extends State<UdharScreen> {
 
   Color _secondary(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? CashWiseTheme.darkSecondaryText
-          : CashWiseTheme.secondaryText;
+          ? CashWiseTheme.taupeLight
+          : CashWiseTheme.taupe;
 
   Color _avatarTint(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? const Color(0xFF155E5E)
-          : CashWiseTheme.accentSoft;
+          ? CashWiseTheme.espressoCard
+          : CashWiseTheme.creamDeep;
 
   /// One date/time button: label on one line, scaled down
   /// rather than ellipsised when the Urdu label is long.
@@ -424,8 +422,7 @@ class _UdharScreenState extends State<UdharScreen> {
                         children: [
                           _dateTimeButton(
                             icon: Icons.calendar_today,
-                            label:
-                                '${strings.reminderDate}: '
+                            label: '${strings.reminderDate}: '
                                 '${store.formatDate(_reminderDate)}',
                             onPressed: () async {
                               final picked = await showStyledDatePicker(
@@ -444,8 +441,7 @@ class _UdharScreenState extends State<UdharScreen> {
                           const SizedBox(width: 8),
                           _dateTimeButton(
                             icon: Icons.access_time,
-                            label:
-                                '${strings.reminderTime}: '
+                            label: '${strings.reminderTime}: '
                                 '${store.formatTimeOfDay(_reminderTime)}',
                             onPressed: () async {
                               final picked = await showStyledTimePicker(
@@ -609,19 +605,18 @@ class _UdharScreenState extends State<UdharScreen> {
                 // Loan reminders the user set himself (v7.1):
                 // due ones in red, upcoming ones below them.
                 // Nothing here is automatic.
-                if (store.customRemindersDue
-                        .any((r) => r['kind'] == 'loan') ||
+                if (store.customRemindersDue.any((r) => r['kind'] == 'loan') ||
                     store.customRemindersUpcoming.isNotEmpty) ...[
                   Card(
                     color: Theme.of(context).brightness == Brightness.dark
                         ? (store.customRemindersDue
                                 .any((r) => r['kind'] == 'loan')
                             ? const Color(0xFF3D2323)
-                            : CashWiseTheme.darkCard)
+                            : CashWiseTheme.espressoCard)
                         : (store.customRemindersDue
                                 .any((r) => r['kind'] == 'loan')
                             ? const Color(0xFFFDECEC)
-                            : const Color(0xFFF5F2EB)),
+                            : CashWiseTheme.cream),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(24),
                       onTap: () {
@@ -642,7 +637,7 @@ class _UdharScreenState extends State<UdharScreen> {
                                   color: store.customRemindersDue
                                           .any((r) => r['kind'] == 'loan')
                                       ? CashWiseTheme.danger
-                                      : CashWiseTheme.lightAccent,
+                                      : CashWiseTheme.camel,
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
@@ -658,15 +653,15 @@ class _UdharScreenState extends State<UdharScreen> {
                             ...store.customRemindersDue
                                 .where((r) => r['kind'] == 'loan')
                                 .map(
-                              (r) => Text(
-                                store.customReminderText(r),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: CashWiseTheme.danger,
+                                  (r) => Text(
+                                    store.customReminderText(r),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                      color: CashWiseTheme.danger,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
                             ...store.customRemindersUpcoming.map(
                               (r) => Text(
                                 store.customReminderText(r),
@@ -734,7 +729,7 @@ class _UdharScreenState extends State<UdharScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(title),
       ),

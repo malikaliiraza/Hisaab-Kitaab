@@ -116,8 +116,8 @@ class _RecurringRuleSheetState extends State<_RecurringRuleSheet> {
     final strings = store.strings;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final secondary = isDark
-        ? CashWiseTheme.darkSecondaryText
-        : CashWiseTheme.secondaryText;
+        ? CashWiseTheme.taupeLight
+        : CashWiseTheme.taupe;
     if (_budgetId.isEmpty) _budgetId = store.activeBudgetId;
     final budgets = store.budgets;
 

@@ -78,8 +78,8 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
 
   static Color _secondary(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? CashWiseTheme.darkSecondaryText
-          : CashWiseTheme.secondaryText;
+          ? CashWiseTheme.taupeLight
+          : CashWiseTheme.taupe;
 
   /// Primary button (v7.2): fixed 48dp, label fully visible —
   /// FittedBox scaleDown, one line, never ellipsised.
@@ -94,13 +94,9 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
         height: 48,
         child: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: enabled
-                  ? const [Color(0xFF0C4444), Color(0xFF0F766E)]
-                  : const [Color(0xFF9CA3AF), Color(0xFF6B7280)],
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-            ),
+            color: enabled
+                ? CashWiseTheme.primaryButtonBg(context)
+                : const Color(0xFF9CA3AF),
             borderRadius: BorderRadius.circular(14),
           ),
           child: Material(
@@ -117,8 +113,8 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                       label,
                       maxLines: 1,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: CashWiseTheme.primaryButtonFg(context),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -141,20 +137,16 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     // --- Scoped data (v7.2) ---
     final scopedBudget = widget.budgetId == null
         ? store.activeBudget
-        : store.budgets
-            .where((b) => b.id == widget.budgetId)
-            .firstOrNull ??
+        : store.budgets.where((b) => b.id == widget.budgetId).firstOrNull ??
             store.activeBudget;
     final scopedExpenses = widget.budgetId == null
         ? store.expenses
         : store.expensesForBudget(widget.budgetId!);
     final scopedBudgetAmount = scopedBudget?.amount ?? 0;
-    final scopedSpent =
-        scopedExpenses.fold(0.0, (sum, e) => sum + e.amountPkr);
+    final scopedSpent = scopedExpenses.fold(0.0, (sum, e) => sum + e.amountPkr);
     final scopedRemaining = scopedBudgetAmount - scopedSpent;
-    final scopedFraction = scopedBudgetAmount <= 0
-        ? 0.0
-        : scopedSpent / scopedBudgetAmount;
+    final scopedFraction =
+        scopedBudgetAmount <= 0 ? 0.0 : scopedSpent / scopedBudgetAmount;
     final scopedDailyAverage = scopedBudget == null
         ? store.dailyAverageSpend
         : store.budgetDailyAverage(scopedBudget);
@@ -180,24 +172,20 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
       case 'oldest':
         filteredExpenses.sort((a, b) => a.date.compareTo(b.date));
       case 'highest':
-        filteredExpenses
-            .sort((a, b) => b.amountPkr.compareTo(a.amountPkr));
+        filteredExpenses.sort((a, b) => b.amountPkr.compareTo(a.amountPkr));
       case 'lowest':
-        filteredExpenses
-            .sort((a, b) => a.amountPkr.compareTo(b.amountPkr));
+        filteredExpenses.sort((a, b) => a.amountPkr.compareTo(b.amountPkr));
       default:
         filteredExpenses.sort((a, b) => b.date.compareTo(a.date));
     }
 
     final Map<String, double> byCategory = {};
     for (final e in scopedExpenses) {
-      byCategory[e.category] =
-          (byCategory[e.category] ?? 0) + e.amountPkr;
+      byCategory[e.category] = (byCategory[e.category] ?? 0) + e.amountPkr;
     }
     final topCategory = byCategory.entries.isEmpty
         ? null
-        : byCategory.entries
-            .reduce((a, b) => a.value >= b.value ? a : b);
+        : byCategory.entries.reduce((a, b) => a.value >= b.value ? a : b);
 
     Widget expensesTab() {
       return Column(
@@ -234,8 +222,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                           },
                         ),
                 ),
-                onChanged: (value) =>
-                    setState(() => _searchQuery = value),
+                onChanged: (value) => setState(() => _searchQuery = value),
               ),
             ),
             Padding(
@@ -286,15 +273,13 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                   ChoiceChip(
                     label: Text(strings.allCategories),
                     selected: _filterCategory == null,
-                    onSelected: (_) =>
-                        setState(() => _filterCategory = null),
+                    onSelected: (_) => setState(() => _filterCategory = null),
                   ),
                   ...store.allCategories.map(
                     (c) => ChoiceChip(
                       label: Text(strings.categoryName(c)),
                       selected: _filterCategory == c,
-                      onSelected: (_) =>
-                          setState(() => _filterCategory = c),
+                      onSelected: (_) => setState(() => _filterCategory = c),
                     ),
                   ),
                 ],
@@ -350,8 +335,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                 return Dismissible(
                   key: ValueKey(expense.id),
                   background: Container(color: CashWiseTheme.danger),
-                  onDismissed: (_) =>
-                      store.removeExpense(expense.id),
+                  onDismissed: (_) => store.removeExpense(expense.id),
                   child: ListTile(
                     onTap: () => Navigator.of(context).push(
                       slideRoute(
@@ -361,8 +345,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                     leading: CircleAvatar(
                       backgroundColor: categoryColor(expense.category)
                           .withValues(alpha: 0.12),
-                      foregroundColor:
-                          categoryColor(expense.category),
+                      foregroundColor: categoryColor(expense.category),
                       child: Icon(
                         categoryIcon(expense.category),
                         size: 20,
@@ -393,8 +376,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                         IconButton(
                           icon: const Icon(Icons.edit, size: 20),
                           tooltip: strings.updateExpense,
-                          onPressed: () =>
-                              Navigator.of(context).push(
+                          onPressed: () => Navigator.of(context).push(
                             slideRoute(
                               ExpenseDetailScreen(expense: expense),
                             ),
@@ -568,9 +550,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
           child: Container(
             height: 48,
             decoration: BoxDecoration(
-              color: selected
-                  ? CashWiseTheme.lightAccent
-                  : Colors.transparent,
+              color: selected ? CashWiseTheme.camel : Colors.transparent,
               borderRadius: BorderRadius.circular(12),
             ),
             alignment: Alignment.center,
@@ -583,8 +563,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
-                  fontWeight:
-                      selected ? FontWeight.bold : FontWeight.w600,
+                  fontWeight: selected ? FontWeight.bold : FontWeight.w600,
                   color: selected
                       ? Colors.white
                       : Theme.of(context).textTheme.bodyMedium?.color,
@@ -599,7 +578,7 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.statistics),
       ),
@@ -645,9 +624,8 @@ class _StatisticsScreenState extends State<StatisticsScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
-                      color: Theme.of(context)
-                          .colorScheme
-                          .surfaceContainerHighest,
+                      color:
+                          Theme.of(context).colorScheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(16),
                     ),
                     child: Row(

@@ -36,20 +36,28 @@ class UdharListScreen extends StatelessWidget {
     final side = store.udharEntries.where((e) => e.isLent == isLent).toList();
     final pending = side.where((e) => !e.settled).toList();
     final settled = side.where((e) => e.settled).toList();
-    final pendingTotal =
-        pending.fold(0.0, (sum, e) => sum + e.amountPkr);
+    final pendingTotal = pending.fold(0.0, (sum, e) => sum + e.amountPkr);
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondary =
-        isDark ? CashWiseTheme.darkSecondaryText : CashWiseTheme.secondaryText;
+    final secondary = isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe;
 
     /// Short date, one clean line: "12 Nov 2026" (Urdu keeps
     /// the store's single date format).
     String shortDate(DateTime date) {
       if (store.locale.code == 'ur') return store.formatDate(date);
       const months = [
-        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+        'Jan',
+        'Feb',
+        'Mar',
+        'Apr',
+        'May',
+        'Jun',
+        'Jul',
+        'Aug',
+        'Sep',
+        'Oct',
+        'Nov',
+        'Dec',
       ];
       return '${date.day} ${months[date.month - 1]} ${date.year}';
     }
@@ -97,8 +105,8 @@ class UdharListScreen extends StatelessWidget {
             child: primary
                 ? ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF0C4444),
-                      foregroundColor: Colors.white,
+                      backgroundColor: CashWiseTheme.primaryButtonBg(context),
+                      foregroundColor: CashWiseTheme.primaryButtonFg(context),
                       padding: const EdgeInsets.symmetric(
                         vertical: 10,
                         horizontal: 6,
@@ -124,9 +132,8 @@ class UdharListScreen extends StatelessWidget {
       return Dismissible(
         key: ValueKey(entry.id),
         // Settled entries are locked: no swipe-to-delete.
-        direction: entry.settled
-            ? DismissDirection.none
-            : DismissDirection.endToStart,
+        direction:
+            entry.settled ? DismissDirection.none : DismissDirection.endToStart,
         background: Container(color: CashWiseTheme.danger),
         onDismissed: (_) => store.removeUdhar(entry.id),
         child: Card(
@@ -143,14 +150,11 @@ class UdharListScreen extends StatelessWidget {
                     children: [
                       CircleAvatar(
                         backgroundColor: isDark
-                            ? const Color(0xFF155E5E)
-                            : CashWiseTheme.accentSoft,
-                        foregroundColor:
-                            CashWiseTheme.accentFor(context),
+                            ? CashWiseTheme.espressoCard
+                            : CashWiseTheme.creamDeep,
+                        foregroundColor: CashWiseTheme.accentFor(context),
                         child: Icon(
-                          isLent
-                              ? Icons.arrow_upward
-                              : Icons.arrow_downward,
+                          isLent ? Icons.arrow_upward : Icons.arrow_downward,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -175,13 +179,11 @@ class UdharListScreen extends StatelessWidget {
                                   : const Color(0xFFDCFCE7))
                               : (isDark
                                   ? const Color(0xFF451A03)
-                                  : const Color(0xFFE3EDE8)),
+                                  : CashWiseTheme.creamDeep),
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          entry.settled
-                              ? strings.settled
-                              : strings.pending,
+                          entry.settled ? strings.settled : strings.pending,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.bold,
@@ -226,25 +228,24 @@ class UdharListScreen extends StatelessWidget {
                                     size: 22,
                                   ),
                                   tooltip: strings.setReminder,
-                                  color:
-                                      CashWiseTheme.accentFor(context),
+                                  color: CashWiseTheme.accentFor(context),
                                   padding: EdgeInsets.zero,
                                   constraints: const BoxConstraints(
                                     minWidth: 40,
                                     minHeight: 40,
                                   ),
                                   onPressed: () {
-                                  Navigator.of(context).push(
-                                    slideRoute(
-                                      AddReminderScreen(
-                                        initialPerson: store.displayPerson(
-                                            entry.person),
-                                        initialAmount: entry.remaining,
-                                        entryId: entry.id,
+                                    Navigator.of(context).push(
+                                      slideRoute(
+                                        AddReminderScreen(
+                                          initialPerson:
+                                              store.displayPerson(entry.person),
+                                          initialAmount: entry.remaining,
+                                          entryId: entry.id,
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                },
+                                    );
+                                  },
                                 ),
                               ),
                               // Small bin icon with a hover effect
@@ -262,16 +263,13 @@ class UdharListScreen extends StatelessWidget {
                                   onPressed: entry.settled
                                       ? null
                                       : () async {
-                                          final confirmed =
-                                              await confirmDelete(
+                                          final confirmed = await confirmDelete(
                                             context,
                                             strings,
-                                            store.displayPerson(
-                                                entry.person),
+                                            store.displayPerson(entry.person),
                                           );
                                           if (confirmed) {
-                                            await store
-                                                .removeUdhar(entry.id);
+                                            await store.removeUdhar(entry.id);
                                           }
                                         },
                                 ),
@@ -316,40 +314,39 @@ class UdharListScreen extends StatelessWidget {
                   SizedBox(
                     height: 42,
                     child: Row(
-                    children: [
-                      actionButton(
-                        label: strings.addPayment,
-                        onPressed: entry.settled
-                            ? null
-                            : () {
-                                Navigator.of(context).push(
-                                  slideRoute(
-                                    RecordPaymentScreen(entry: entry),
-                                  ),
-                                );
-                              },
-                      ),
-                      actionButton(
-                        label: entry.settled
-                            ? strings.markPending
-                            : strings.markSettled,
-                        primary: entry.settled,
-                        onPressed: () =>
-                            store.toggleUdharSettled(entry.id),
-                      ),
-                      actionButton(
-                        label: strings.edit,
-                        onPressed: entry.settled
-                            ? null
-                            : () {
-                                Navigator.of(context).push(
-                                  slideRoute(
-                                    UdharScreen(entry: entry),
-                                  ),
-                                );
-                              },
-                      ),
-                    ],
+                      children: [
+                        actionButton(
+                          label: strings.addPayment,
+                          onPressed: entry.settled
+                              ? null
+                              : () {
+                                  Navigator.of(context).push(
+                                    slideRoute(
+                                      RecordPaymentScreen(entry: entry),
+                                    ),
+                                  );
+                                },
+                        ),
+                        actionButton(
+                          label: entry.settled
+                              ? strings.markPending
+                              : strings.markSettled,
+                          primary: entry.settled,
+                          onPressed: () => store.toggleUdharSettled(entry.id),
+                        ),
+                        actionButton(
+                          label: strings.edit,
+                          onPressed: entry.settled
+                              ? null
+                              : () {
+                                  Navigator.of(context).push(
+                                    slideRoute(
+                                      UdharScreen(entry: entry),
+                                    ),
+                                  );
+                                },
+                        ),
+                      ],
                     ),
                   ),
                 ],
@@ -363,7 +360,7 @@ class UdharListScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(isLent ? strings.moneyLent : strings.moneyBorrowed),
       ),
@@ -396,30 +393,14 @@ class UdharListScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Container(
+                    // Flat warm hero: subtle surface, thin border,
+                    // no gradient, no shadow (v7.16).
                     decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: Theme.of(context).brightness ==
-                                Brightness.dark
-                            ? const [
-                                Color(0xFF072E2E),
-                                Color(0xFF0C4444),
-                              ]
-                            : const [
-                                Color(0xFF0C4444),
-                                Color(0xFF0F766E),
-                              ],
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
+                      color: CashWiseTheme.heroBg(context),
+                      borderRadius: const BorderRadius.all(Radius.circular(20)),
+                      border: Border.all(
+                        color: CashWiseTheme.heroBorder(context),
                       ),
-                      borderRadius:
-                          const BorderRadius.all(Radius.circular(20)),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Color(0x1F000000),
-                          blurRadius: 8,
-                          offset: Offset(0, 3),
-                        ),
-                      ],
                     ),
                     padding: const EdgeInsets.all(20),
                     child: Column(
@@ -427,26 +408,28 @@ class UdharListScreen extends StatelessWidget {
                       children: [
                         Text(
                           strings.pending,
-                          style: const TextStyle(
-                            color: Colors.white70,
+                          style: TextStyle(
+                            color: CashWiseTheme.heroSecondaryText(
+                              context,
+                            ),
                             fontSize: 13,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           store.formatAmount(pendingTotal),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: CashWiseTheme.heading(context, size: 28),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           isLent
                               ? '${pending.length} ${strings.pending} • ${strings.youLent}'
                               : '${pending.length} ${strings.pending} • ${strings.youBorrowed}',
-                          style: const TextStyle(color: Colors.white70),
+                          style: TextStyle(
+                            color: CashWiseTheme.heroSecondaryText(
+                              context,
+                            ),
+                          ),
                         ),
                       ],
                     ),

@@ -18,8 +18,8 @@ class LoanLedgerSummaryScreen extends StatelessWidget {
 
   static Color _secondary(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? CashWiseTheme.darkSecondaryText
-          : CashWiseTheme.secondaryText;
+          ? CashWiseTheme.taupeLight
+          : CashWiseTheme.taupe;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +63,7 @@ class LoanLedgerSummaryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.summary),
       ),
@@ -190,8 +190,8 @@ class LoanLedgerSummaryScreen extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       backgroundColor: isDark
-                          ? CashWiseTheme.darkCard
-                          : CashWiseTheme.accentSoft,
+                          ? CashWiseTheme.espressoCard
+                          : CashWiseTheme.creamDeep,
                       foregroundColor:
                           CashWiseTheme.accentFor(context),
                       child: Text(

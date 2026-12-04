@@ -71,9 +71,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
     );
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondary = isDark
-        ? CashWiseTheme.darkSecondaryText
-        : CashWiseTheme.secondaryText;
+    final secondary = isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe;
     Widget row(String label, String value, {Color? valueColor}) {
       // AmountRow (v7.2): label wraps, amount stays in its own
       // right-aligned column.
@@ -90,7 +88,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.addPayment),
       ),
@@ -172,8 +170,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
                                 setState(() => _date = picked);
                               }
                             },
-                            icon:
-                                const Icon(Icons.calendar_today, size: 20),
+                            icon: const Icon(Icons.calendar_today, size: 20),
                             label: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
@@ -200,8 +197,7 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
                                 setState(() => _time = picked);
                               }
                             },
-                            icon:
-                                const Icon(Icons.access_time, size: 20),
+                            icon: const Icon(Icons.access_time, size: 20),
                             label: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
@@ -279,13 +275,12 @@ class _RecordPaymentScreenState extends State<RecordPaymentScreen> {
                                 : () async {
                                     await context
                                         .read<ExpenseStore>()
-                                        .removeUdharPayment(
-                                            entry.id, e.key);
+                                        .removeUdharPayment(entry.id, e.key);
                                   },
+                          ),
                         ),
-                      ),
-                    );
-                  }),
+                      );
+                    }),
                 ],
               ),
             ),
@@ -313,13 +308,9 @@ class _PrimaryButton extends StatelessWidget {
         height: 48,
         child: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: enabled
-                  ? const [Color(0xFF0C4444), Color(0xFF0F766E)]
-                  : const [Color(0xFF9CA3AF), Color(0xFF6B7280)],
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-            ),
+            color: enabled
+                ? CashWiseTheme.primaryButtonBg(context)
+                : const Color(0xFF9CA3AF),
             borderRadius: BorderRadius.circular(14),
           ),
           child: Material(
@@ -336,8 +327,8 @@ class _PrimaryButton extends StatelessWidget {
                       label,
                       maxLines: 1,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: CashWiseTheme.primaryButtonFg(context),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
