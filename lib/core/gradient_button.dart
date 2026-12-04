@@ -1,14 +1,16 @@
-// CashWise AI — gradient primary button (v7.2).
+// CashWise AI — primary button (v7.16).
 //
-// The app's main action button: the SAME clean teal as the
-// language slider's gliding pill (deep teal fading into mid teal),
-// flat — no dark glow, no shadow. Used on the Budget, Add
-// Expense and Udhar save buttons so the primary action never
-// looks like a flat built-in button.
+// The app's main action button: a flat camel button with dark
+// espresso text — the same camel as the language slider's
+// gliding pill. Flat, no gradient, no shadow, no glow. Used on
+// the Budget, Add Expense and Udhar save buttons so the primary
+// action never looks like a flat built-in button.
 //
 // v7.2: fixed 48dp height (min height, 12dp vertical padding)
 // and a label that never truncates or wraps — FittedBox
 // scaleDown shrinks a long label instead of cutting it.
+// v7.16: the teal gradient is gone; the button is flat camel
+// with dark text in both themes (white on camel is not readable).
 
 import 'package:flutter/material.dart';
 
@@ -35,13 +37,9 @@ class GradientButton extends StatelessWidget {
       child: Container(
         constraints: const BoxConstraints(minHeight: 48),
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: enabled
-                ? const [Color(0xFF0C4444), Color(0xFF0F766E)]
-                : const [Color(0xFF9CA3AF), Color(0xFF6B7280)],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
+          color: enabled
+              ? CashWiseTheme.primaryButtonBg(context)
+          : const Color(0xFF9CA3AF),
           borderRadius: const BorderRadius.all(Radius.circular(14)),
         ),
         child: Material(
@@ -62,8 +60,8 @@ class GradientButton extends StatelessWidget {
                     maxLines: 1,
                     softWrap: false,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: CashWiseTheme.primaryButtonFg(context),
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -79,18 +77,20 @@ class GradientButton extends StatelessWidget {
 }
 
 /// The outline used for the "Mark pending" action on a settled
-/// udhar entry: a teal-outlined button, flat like the rest — no
+/// udhar entry: a bronze-outlined button, flat like the rest — no
 /// glow, so the user can see at a glance that the entry can go
 /// back to pending.
 ///
 /// v7.2: same treatment as GradientButton — consistent padding
 /// (12dp vertical, 16dp horizontal), a single-line label that
 /// shrinks instead of truncating, 48dp min height.
-class GlowOutlineButton extends StatelessWidget {
+/// v7.16: bronze outline and label (soft camel in dark mode);
+/// the old "GlowOutlineButton" name is gone with the glow.
+class OutlineActionButton extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
 
-  const GlowOutlineButton({
+  const OutlineActionButton({
     super.key,
     required this.label,
     required this.onPressed,
@@ -98,18 +98,18 @@ class GlowOutlineButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = CashWiseTheme.actionIcon(context);
     return Container(
       constraints: const BoxConstraints(minHeight: 48),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: CashWiseTheme.tealMid, width: 1.5),
+        border: Border.all(color: color, width: 1.5),
       ),
       child: TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
-          padding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          foregroundColor: const Color(0xFF0C4444),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          foregroundColor: color,
         ),
         child: FittedBox(
           fit: BoxFit.scaleDown,
@@ -117,8 +117,7 @@ class GlowOutlineButton extends StatelessWidget {
             label,
             maxLines: 1,
             softWrap: false,
-            style:
-                const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
           ),
         ),
       ),
