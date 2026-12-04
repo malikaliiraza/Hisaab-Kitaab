@@ -58,7 +58,7 @@ class CaptchaFieldState extends State<CaptchaField> {
   // Dark, readable letter colours on the light captcha tile.
   static const _letterColours = <Color>[
     Color(0xFF92400E),
-    Color(0xFF0C4444),
+    Color(0xFFA67C52),
     Color(0xFFB91C1C),
     Color(0xFF166534),
   ];
@@ -133,9 +133,9 @@ class CaptchaFieldState extends State<CaptchaField> {
                   // A printed-captcha tile: intentionally light in
                   // both themes, like a real captcha image, so the
                   // dark letters stay readable in dark mode too.
-                  color: const Color(0xFFE3EDE8),
+                  color: const Color(0xFFF7F1E3),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: CashWiseTheme.tealMid),
+                  border: Border.all(color: CashWiseTheme.bronze),
                 ),
                 child: Stack(
                   fit: StackFit.expand,
@@ -221,7 +221,7 @@ class _ScribblePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFF0F766E).withValues(alpha: 0.55)
+      ..color = const Color(0xFFA67C52).withValues(alpha: 0.55)
       ..strokeWidth = 1.5;
     for (var i = 0; i + 1 < points.length; i += 2) {
       canvas.drawLine(
