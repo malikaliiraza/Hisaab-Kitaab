@@ -99,14 +99,12 @@ class _BudgetScreenState extends State<BudgetScreen> {
     final store = context.watch<ExpenseStore>();
     final strings = store.strings;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondary = isDark
-        ? CashWiseTheme.darkSecondaryText
-        : CashWiseTheme.secondaryText;
+    final secondary = isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe;
 
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.setMonthlyBudget),
       ),
@@ -203,17 +201,15 @@ class _BudgetScreenState extends State<BudgetScreen> {
                               '${store.budgetDisplayName(store.budgets[i])} — '
                               '${store.formatAmount(store.budgets[i].amount)}',
                             ),
-                            selected: store.budgets[i].id ==
-                                store.activeBudgetId,
+                            selected:
+                                store.budgets[i].id == store.activeBudgetId,
                             onSelected: (_) async {
-                              await store
-                                  .switchBudget(store.budgets[i].id);
+                              await store.switchBudget(store.budgets[i].id);
                               if (!mounted) return;
                               setState(() {
                                 _addingNew = false;
-                                _amountController.text = store
-                                    .monthlyBudgetPkr
-                                    .toStringAsFixed(0);
+                                _amountController.text =
+                                    store.monthlyBudgetPkr.toStringAsFixed(0);
                                 _nameController.text =
                                     store.activeBudget?.name ?? '';
                                 _selectedPreset = null;
@@ -300,8 +296,7 @@ class _BudgetScreenState extends State<BudgetScreen> {
                     if (_carryOver)
                       Builder(
                         builder: (context) {
-                          final entered =
-                              double.tryParse(
+                          final entered = double.tryParse(
                                 _amountController.text.trim(),
                               ) ??
                               0;
@@ -355,13 +350,9 @@ class _PrimaryButton extends StatelessWidget {
         height: 48,
         child: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: enabled
-                  ? const [Color(0xFF0C4444), Color(0xFF0F766E)]
-                  : const [Color(0xFF9CA3AF), Color(0xFF6B7280)],
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-            ),
+            color: enabled
+                ? CashWiseTheme.primaryButtonBg(context)
+                : const Color(0xFF9CA3AF),
             borderRadius: BorderRadius.circular(14),
           ),
           child: Material(
@@ -378,8 +369,8 @@ class _PrimaryButton extends StatelessWidget {
                       label,
                       maxLines: 1,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: CashWiseTheme.primaryButtonFg(context),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),

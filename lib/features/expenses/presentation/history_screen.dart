@@ -23,9 +23,7 @@ class HistoryScreen extends StatelessWidget {
     final strings = store.strings;
     final deleted = store.deletedHistory;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondary = isDark
-        ? CashWiseTheme.darkSecondaryText
-        : CashWiseTheme.secondaryText;
+    final secondary = isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe;
 
     Widget sectionTitle(String title) {
       return Padding(
@@ -43,7 +41,7 @@ class HistoryScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.history),
       ),
@@ -70,18 +68,14 @@ class HistoryScreen extends StatelessWidget {
                         child: ListTile(
                           leading: CircleAvatar(
                             backgroundColor: isActive
-                                ? CashWiseTheme.lightAccent
+                                ? CashWiseTheme.camel
                                 : isDark
-                                    ? CashWiseTheme.darkCard
-                                    : CashWiseTheme.accentSoft,
-                            foregroundColor: isActive
-                                ? Colors.white
-                                : CashWiseTheme.lightAccent,
+                                    ? CashWiseTheme.espressoCard
+                                    : CashWiseTheme.creamDeep,
+                            foregroundColor:
+                                isActive ? Colors.white : CashWiseTheme.camel,
                             child: Text(
-                              store
-                                  .budgetDisplayName(b)
-                                  .characters
-                                  .first,
+                              store.budgetDisplayName(b).characters.first,
                             ),
                           ),
                           title: Text(
@@ -102,7 +96,7 @@ class HistoryScreen extends StatelessWidget {
                           trailing: isActive
                               ? const Icon(
                                   Icons.check_circle,
-                                  color: CashWiseTheme.lightAccent,
+                                  color: CashWiseTheme.camel,
                                 )
                               : const Icon(Icons.chevron_right),
                           onTap: () {
@@ -133,7 +127,7 @@ class HistoryScreen extends StatelessWidget {
                                     : const Color(0xFFDCFCE7))
                                 : (isDark
                                     ? const Color(0xFF451A03)
-                                    : const Color(0xFFE3EDE8)),
+                                    : CashWiseTheme.creamDeep),
                             foregroundColor: entry.settled
                                 ? (isDark
                                     ? const Color(0xFFBBF7D0)
@@ -163,8 +157,7 @@ class HistoryScreen extends StatelessWidget {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-                          onTap: () =>
-                              UdharDetailSheet.show(context, entry),
+                          onTap: () => UdharDetailSheet.show(context, entry),
                         ),
                       );
                     }),

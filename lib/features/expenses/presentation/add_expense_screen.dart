@@ -62,8 +62,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     // budget, so make the target budget active first — the
     // expense then lands in that budget's book, not the
     // previously active one.
-    if (widget.budgetId != null &&
-        widget.budgetId != store.activeBudgetId) {
+    if (widget.budgetId != null && widget.budgetId != store.activeBudgetId) {
       await store.switchBudget(widget.budgetId!);
     }
     await store.addExpense(
@@ -84,24 +83,19 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     final store = context.watch<ExpenseStore>();
     final strings = store.strings;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final secondary = isDark
-        ? CashWiseTheme.darkSecondaryText
-        : CashWiseTheme.secondaryText;
+    final secondary = isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe;
     // The budget this expense goes to (v7.2): the scoped one
     // when budgetId is given, otherwise the active budget.
     final targetBudget = widget.budgetId == null
         ? store.activeBudget
-        : store.budgets
-            .where((b) => b.id == widget.budgetId)
-            .firstOrNull ??
+        : store.budgets.where((b) => b.id == widget.budgetId).firstOrNull ??
             store.activeBudget;
-    final hasTargetBudget =
-        targetBudget != null && targetBudget.amount > 0;
+    final hasTargetBudget = targetBudget != null && targetBudget.amount > 0;
 
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.addExpense),
       ),
@@ -149,148 +143,148 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               ),
             )
           : SingleChildScrollView(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 640),
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (widget.budgetId != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 16),
-                      child: Text(
-                        store.budgetDisplayName(targetBudget),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                  TextField(
-                    controller: _titleController,
-                    decoration: InputDecoration(
-                      labelText: strings.whatDidYouSpend,
-                    ),
-                    onChanged: (_) {
-                      if (_error != null) {
-                        setState(() => _error = null);
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  TextField(
-                    controller: _amountController,
-                    keyboardType: TextInputType.number,
-                    decoration: InputDecoration(
-                      labelText: strings.amountLabel,
-                      prefixText: store.currencyPrefix,
-                    ),
-                    onChanged: (_) {
-                      if (_error != null) {
-                        setState(() => _error = null);
-                      }
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    height: 48,
-                    child: OutlinedButton.icon(
-                      onPressed: () async {
-                        final picked = await showStyledDatePicker(
-                          context: context,
-                          initialDate: _selectedDate,
-                        );
-                        if (picked != null) {
-                          setState(() => _selectedDate = picked);
-                        }
-                      },
-                      icon: const Icon(Icons.calendar_today, size: 20),
-                      label: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          '${strings.date}: '
-                          '${shortDate(store, _selectedDate)}',
-                          maxLines: 1,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  Text(
-                    strings.category,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: store.allCategories
-                        .map(
-                          (c) => ChoiceChip(
-                            label: Text(strings.categoryName(c)),
-                            selected: _category == c,
-                            onSelected: (_) =>
-                                setState(() => _category = c),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 640),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (widget.budgetId != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 16),
+                            child: Text(
+                              store.budgetDisplayName(targetBudget),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
-                        )
-                        .toList(),
-                  ),
-                  const SizedBox(height: 16),
-                  TextField(
-                    controller: _noteController,
-                    maxLines: 2,
-                    decoration: InputDecoration(
-                      labelText: strings.noteLabel,
-                      hintText: strings.noteHint,
+                        TextField(
+                          controller: _titleController,
+                          decoration: InputDecoration(
+                            labelText: strings.whatDidYouSpend,
+                          ),
+                          onChanged: (_) {
+                            if (_error != null) {
+                              setState(() => _error = null);
+                            }
+                          },
+                        ),
+                        const SizedBox(height: 16),
+                        TextField(
+                          controller: _amountController,
+                          keyboardType: TextInputType.number,
+                          decoration: InputDecoration(
+                            labelText: strings.amountLabel,
+                            prefixText: store.currencyPrefix,
+                          ),
+                          onChanged: (_) {
+                            if (_error != null) {
+                              setState(() => _error = null);
+                            }
+                          },
+                        ),
+                        const SizedBox(height: 16),
+                        SizedBox(
+                          height: 48,
+                          child: OutlinedButton.icon(
+                            onPressed: () async {
+                              final picked = await showStyledDatePicker(
+                                context: context,
+                                initialDate: _selectedDate,
+                              );
+                              if (picked != null) {
+                                setState(() => _selectedDate = picked);
+                              }
+                            },
+                            icon: const Icon(Icons.calendar_today, size: 20),
+                            label: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                '${strings.date}: '
+                                '${shortDate(store, _selectedDate)}',
+                                maxLines: 1,
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        Text(
+                          strings.category,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: store.allCategories
+                              .map(
+                                (c) => ChoiceChip(
+                                  label: Text(strings.categoryName(c)),
+                                  selected: _category == c,
+                                  onSelected: (_) =>
+                                      setState(() => _category = c),
+                                ),
+                              )
+                              .toList(),
+                        ),
+                        const SizedBox(height: 16),
+                        TextField(
+                          controller: _noteController,
+                          maxLines: 2,
+                          decoration: InputDecoration(
+                            labelText: strings.noteLabel,
+                            hintText: strings.noteHint,
+                          ),
+                        ),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: TextButton.icon(
+                            onPressed: () async {
+                              await showManageCategoriesSheet(context);
+                              // A category picked here may have been
+                              // renamed or deleted in the sheet — fall
+                              // back to the first category if it is
+                              // gone, so the next save stays valid.
+                              if (mounted &&
+                                  !store.allCategories.contains(_category)) {
+                                setState(
+                                    () => _category = expenseCategories.first);
+                              }
+                            },
+                            icon: const Icon(Icons.category_outlined, size: 18),
+                            label: Text(strings.manageCategories),
+                          ),
+                        ),
+                        if (_error != null) ...[
+                          const SizedBox(height: 16),
+                          Text(
+                            _error!,
+                            style: const TextStyle(
+                              color: CashWiseTheme.danger,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                        const SizedBox(height: 24),
+                        _PrimaryButton(
+                          label: strings.saveExpense,
+                          onPressed: _save,
+                        ),
+                      ],
                     ),
                   ),
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      onPressed: () async {
-                        await showManageCategoriesSheet(context);
-                        // A category picked here may have been
-                        // renamed or deleted in the sheet — fall
-                        // back to the first category if it is
-                        // gone, so the next save stays valid.
-                        if (mounted &&
-                            !store.allCategories.contains(_category)) {
-                          setState(
-                              () => _category = expenseCategories.first);
-                        }
-                      },
-                      icon: const Icon(Icons.category_outlined, size: 18),
-                      label: Text(strings.manageCategories),
-                    ),
-                  ),
-                  if (_error != null) ...[
-                    const SizedBox(height: 16),
-                    Text(
-                      _error!,
-                      style: const TextStyle(
-                        color: CashWiseTheme.danger,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 24),
-                  _PrimaryButton(
-                    label: strings.saveExpense,
-                    onPressed: _save,
-                  ),
-                ],
+                ),
               ),
             ),
-          ),
-        ),
-      ),
     );
   }
 }
@@ -312,13 +306,9 @@ class _PrimaryButton extends StatelessWidget {
         height: 48,
         child: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: enabled
-                  ? const [Color(0xFF0C4444), Color(0xFF0F766E)]
-                  : const [Color(0xFF9CA3AF), Color(0xFF6B7280)],
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-            ),
+            color: enabled
+                ? CashWiseTheme.primaryButtonBg(context)
+                : const Color(0xFF9CA3AF),
             borderRadius: BorderRadius.circular(14),
           ),
           child: Material(
@@ -335,8 +325,8 @@ class _PrimaryButton extends StatelessWidget {
                       label,
                       maxLines: 1,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: CashWiseTheme.primaryButtonFg(context),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),

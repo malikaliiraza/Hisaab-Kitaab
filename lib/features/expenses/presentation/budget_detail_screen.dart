@@ -31,8 +31,18 @@ import 'statistics_screen.dart';
 String shortDate(ExpenseStore store, DateTime date) {
   if (store.locale.code == 'ur') return store.formatDate(date);
   const months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
   ];
   return '${date.day} ${months[date.month - 1]} ${date.year}';
 }
@@ -79,8 +89,8 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
 
   static Color _secondary(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? CashWiseTheme.darkSecondaryText
-          : CashWiseTheme.secondaryText;
+          ? CashWiseTheme.taupeLight
+          : CashWiseTheme.taupe;
 
   Future<void> _rename(BuildContext context, ExpenseStore store) async {
     final strings = store.strings;
@@ -128,13 +138,9 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
         height: 48,
         child: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: enabled
-                  ? const [Color(0xFF0C4444), Color(0xFF0F766E)]
-                  : const [Color(0xFF9CA3AF), Color(0xFF6B7280)],
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-            ),
+            color: enabled
+                ? CashWiseTheme.primaryButtonBg(context)
+                : const Color(0xFF9CA3AF),
             borderRadius: BorderRadius.circular(14),
           ),
           child: Material(
@@ -151,8 +157,8 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                       label,
                       maxLines: 1,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: CashWiseTheme.primaryButtonFg(context),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -191,8 +197,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
           child: Row(
             children: [
               CircleAvatar(
-                backgroundColor:
-                    isDark ? CashWiseTheme.darkCard : tint,
+                backgroundColor: isDark ? CashWiseTheme.espressoCard : tint,
                 foregroundColor: iconColor,
                 child: Icon(icon, size: 20),
               ),
@@ -231,8 +236,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
     final name = store.budgetDisplayName(b);
     final spent = store.budgetSpent(b);
     final remaining = store.budgetRemaining(b);
-    final fraction =
-        b.amount <= 0 ? 0.0 : (spent / b.amount).clamp(0.0, 1.0);
+    final fraction = b.amount <= 0 ? 0.0 : (spent / b.amount).clamp(0.0, 1.0);
     final expenses = store.expensesForBudget(b.id);
     final isActive = b.id == store.activeBudgetId;
 
@@ -259,8 +263,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
     // Category totals for this budget only.
     final Map<String, double> byCategory = {};
     for (final e in expenses) {
-      byCategory[e.category] =
-          (byCategory[e.category] ?? 0) + e.amountPkr;
+      byCategory[e.category] = (byCategory[e.category] ?? 0) + e.amountPkr;
     }
     final sortedCategories = byCategory.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
@@ -278,7 +281,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
@@ -325,7 +328,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                                     vertical: 4,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: CashWiseTheme.lightAccent
+                                    color: CashWiseTheme.camel
                                         .withValues(alpha: 0.15),
                                     borderRadius: BorderRadius.circular(20),
                                   ),
@@ -334,7 +337,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                                     style: const TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.bold,
-                                      color: CashWiseTheme.lightAccent,
+                                      color: CashWiseTheme.camel,
                                     ),
                                   ),
                                 ),
@@ -362,13 +365,13 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                           ),
                           AmountRow(
                             label: strings.dailyAverage,
-                            amount: store.formatAmount(
-                                store.budgetDailyAverage(b)),
+                            amount:
+                                store.formatAmount(store.budgetDailyAverage(b)),
                           ),
                           AmountRow(
                             label: strings.projectedMonthEnd,
-                            amount: store.formatAmount(
-                                store.budgetProjectedMonthEnd(b)),
+                            amount: store
+                                .formatAmount(store.budgetProjectedMonthEnd(b)),
                           ),
                           const SizedBox(height: 10),
                           ClipRRect(
@@ -384,7 +387,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                                     ? CashWiseTheme.danger
                                     : fraction >= 0.8
                                         ? CashWiseTheme.warning
-                                        : CashWiseTheme.lightAccent,
+                                        : CashWiseTheme.camel,
                               ),
                             ),
                           ),
@@ -416,16 +419,16 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                     context: context,
                     label: strings.details,
                     icon: Icons.bar_chart,
-                    tint: const Color(0xFFF5F3FF),
-                    iconColor: const Color(0xFF6D28D9),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () => openDetails(0),
                   ),
                   _actionRow(
                     context: context,
                     label: strings.addExpense,
                     icon: Icons.add,
-                    tint: const Color(0xFFECFDF5),
-                    iconColor: const Color(0xFF047857),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () {
                       Navigator.of(context).push(
                         slideRoute(
@@ -438,32 +441,32 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                     context: context,
                     label: strings.aiPredictor,
                     icon: Icons.psychology,
-                    tint: const Color(0xFFE3EDE8),
-                    iconColor: const Color(0xFF0F766E),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () => openDetails(1),
                   ),
                   _actionRow(
                     context: context,
                     label: strings.summary,
                     icon: Icons.summarize,
-                    tint: const Color(0xFFE0E7FF),
-                    iconColor: const Color(0xFF3730A3),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () => openDetails(2),
                   ),
                   _actionRow(
                     context: context,
                     label: strings.importCsv,
                     icon: Icons.file_upload,
-                    tint: const Color(0xFFE0F2FE),
-                    iconColor: const Color(0xFF0369A1),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () {
                       Navigator.of(context).push(
                         slideRoute(
                           CsvImportScreen(budgetId: b.id),
-                      ),
-                    );
+                        ),
+                      );
                     },
-                ),
+                  ),
                   const SizedBox(height: 8),
                   SizedBox(
                     height: 48,
@@ -517,8 +520,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                               // right-aligned column.
                               AmountRow(
                                 label: strings.categoryName(entry.key),
-                                amount:
-                                    store.formatAmount(entry.value),
+                                amount: store.formatAmount(entry.value),
                                 bold: true,
                               ),
                               const SizedBox(height: 6),
@@ -534,7 +536,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                                       .surfaceContainerHighest,
                                   valueColor:
                                       const AlwaysStoppedAnimation<Color>(
-                                    CashWiseTheme.lightAccent,
+                                    CashWiseTheme.camel,
                                   ),
                                 ),
                               ),
@@ -555,8 +557,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                                     entry.key,
                                   );
                                   final overAmount =
-                                      cap != null &&
-                                              spentThisMonth > cap.amount
+                                      cap != null && spentThisMonth > cap.amount
                                           ? spentThisMonth - cap.amount
                                           : null;
                                   final capText = cap == null
@@ -589,10 +590,8 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                                                 ),
                                                 style: const TextStyle(
                                                   fontSize: 12,
-                                                  fontWeight:
-                                                      FontWeight.bold,
-                                                  color:
-                                                      CashWiseTheme.danger,
+                                                  fontWeight: FontWeight.bold,
+                                                  color: CashWiseTheme.danger,
                                                 ),
                                               ),
                                             ],
@@ -600,8 +599,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                                         ),
                                       ),
                                       TextButton(
-                                        onPressed: () =>
-                                            showCategoryCapSheet(
+                                        onPressed: () => showCategoryCapSheet(
                                           context,
                                           budgetId: b.id,
                                           category: entry.key,
@@ -645,8 +643,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                         IconButton(
                           icon: const Icon(Icons.share, size: 20),
                           tooltip: strings.shareFilteredList,
-                          onPressed: () =>
-                              _shareFiltered(store, filtered),
+                          onPressed: () => _shareFiltered(store, filtered),
                         ),
                     ],
                   ),
@@ -659,13 +656,11 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                       controller: _searchController,
                       decoration: InputDecoration(
                         hintText: strings.searchHint,
-                        prefixIcon:
-                            const Icon(Icons.search, size: 20),
+                        prefixIcon: const Icon(Icons.search, size: 20),
                         suffixIcon: _query.isEmpty
                             ? null
                             : IconButton(
-                                icon:
-                                    const Icon(Icons.clear, size: 20),
+                                icon: const Icon(Icons.clear, size: 20),
                                 tooltip: strings.searchExpenses,
                                 onPressed: () {
                                   _searchController.clear();
@@ -673,8 +668,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                                 },
                               ),
                       ),
-                      onChanged: (value) =>
-                          setState(() => _query = value),
+                      onChanged: (value) => setState(() => _query = value),
                     ),
                     const SizedBox(height: 8),
                     Row(
@@ -766,9 +760,9 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                         margin: const EdgeInsets.only(bottom: 8),
                         child: ListTile(
                           leading: CircleAvatar(
-                            backgroundColor: CashWiseTheme.lightAccent
-                                .withValues(alpha: 0.15),
-                            foregroundColor: CashWiseTheme.lightAccent,
+                            backgroundColor:
+                                CashWiseTheme.camel.withValues(alpha: 0.15),
+                            foregroundColor: CashWiseTheme.camel,
                             child: const Icon(Icons.receipt, size: 20),
                           ),
                           title: Text(
@@ -792,8 +786,7 @@ class _BudgetDetailScreenState extends State<BudgetDetailScreen> {
                           ),
                           onTap: () {
                             Navigator.of(context).push(
-                              slideRoute(
-                                  ExpenseDetailScreen(expense: e)),
+                              slideRoute(ExpenseDetailScreen(expense: e)),
                             );
                           },
                         ),

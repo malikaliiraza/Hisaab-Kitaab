@@ -96,7 +96,7 @@ class _CsvImportScreenState extends State<CsvImportScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.csvImportTitle),
       ),

@@ -487,12 +487,8 @@ class _HomeScreenState extends State<HomeScreen> {
     final hasDue = customDue.isNotEmpty;
     return Card(
       color: isDark
-          ? (hasDue
-              ? const Color(0xFF3D2323)
-              : CashWiseTheme.darkCard)
-          : (hasDue
-              ? const Color(0xFFFDECEC)
-              : const Color(0xFFF5F2EB)),
+          ? (hasDue ? const Color(0xFF3D2323) : CashWiseTheme.espressoCard)
+          : (hasDue ? const Color(0xFFFDECEC) : CashWiseTheme.cream),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -617,11 +613,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }) {
     return Card(
       margin: EdgeInsets.zero,
-      elevation: 3,
+      elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
         side: BorderSide(
-          color: CashWiseTheme.tealMid.withValues(alpha: 0.45),
+          color: CashWiseTheme.bronze.withValues(alpha: 0.45),
           width: 1,
         ),
       ),
@@ -650,10 +646,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Text(
                           label,
-                          style: const TextStyle(
-                            fontSize: 19,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: CashWiseTheme.heading(context, size: 19),
                         ),
                         const SizedBox(height: 4),
                         Text(
@@ -662,8 +655,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 13,
-                            color:
-                                CashWiseTheme.secondaryTextFor(context),
+                            color: CashWiseTheme.secondaryTextFor(context),
                           ),
                         ),
                       ],
@@ -732,6 +724,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   @override
+
   /// Edit the account name from the avatar menu. v7.2: BOTH
   /// fields are always shown — Name in English and Name in Urdu
   /// — in BOTH language modes (the old Urdu-only gate hid the
@@ -762,15 +755,13 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               TextField(
                 controller: enController,
-                decoration:
-                    InputDecoration(labelText: strings.nameInEnglish),
+                decoration: InputDecoration(labelText: strings.nameInEnglish),
                 textCapitalization: TextCapitalization.words,
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: urController,
-                decoration:
-                    InputDecoration(labelText: strings.nameInUrdu),
+                decoration: InputDecoration(labelText: strings.nameInUrdu),
                 textDirection: TextDirection.rtl,
               ),
             ],
@@ -812,7 +803,7 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         appBar: AppBar(
           flexibleSpace: Container(
-            decoration: CashWiseTheme.headerGradientOf(context),
+            decoration: CashWiseTheme.headerDecorationOf(context),
           ),
           // Hamburger with an unread-reminders badge: the number
           // shows while reminders are unread, and clears once
@@ -859,8 +850,10 @@ class _HomeScreenState extends State<HomeScreen> {
               icon: CircleAvatar(
                 backgroundColor: store.isDarkMode
                     ? Colors.white.withValues(alpha: 0.2)
-                    : CashWiseTheme.lightAccent,
-                foregroundColor: Colors.white,
+                    : CashWiseTheme.camel,
+                foregroundColor: store.isDarkMode
+                    ? CashWiseTheme.creamText
+                    : CashWiseTheme.espresso,
                 child: Text(
                   store.userName.isNotEmpty
                       ? store.displayName[0].toUpperCase()
@@ -870,13 +863,13 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               tooltip: store.userName,
               offset: const Offset(0, 48),
-              elevation: 8,
+              elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
               color: store.isDarkMode
-                  ? CashWiseTheme.darkCard
-                  : Colors.white,
+                  ? CashWiseTheme.espressoCard
+                  : CashWiseTheme.cream,
               onSelected: (value) async {
                 if (value == 'editName') {
                   await _showEditNameDialog();
@@ -898,8 +891,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       CircleAvatar(
                         backgroundColor: store.isDarkMode
                             ? Colors.white.withValues(alpha: 0.2)
-                            : CashWiseTheme.lightAccent,
-                        foregroundColor: Colors.white,
+                            : CashWiseTheme.camel,
+                        foregroundColor: store.isDarkMode
+                            ? CashWiseTheme.creamText
+                            : CashWiseTheme.espresso,
                         child: Text(
                           store.userName.isNotEmpty
                               ? store.displayName[0].toUpperCase()
@@ -978,7 +973,8 @@ class _HomeScreenState extends State<HomeScreen> {
         drawer: Drawer(
           // Floating panel: a transparent drawer holding a
           // card with margins on every side, 26px corners and
-          // a deep soft shadow — it never fills the screen.
+          // a thin warm border, no shadow — it never fills the
+          // screen.
           // v7.2: 320dp wide so a long email has room to wrap
           // instead of truncating (this regressed before).
           width: 320,
@@ -988,16 +984,14 @@ class _HomeScreenState extends State<HomeScreen> {
             margin: const EdgeInsets.fromLTRB(0, 24, 16, 24),
             decoration: BoxDecoration(
               color: store.isDarkMode
-                  ? CashWiseTheme.darkCard
-                  : Colors.white,
+                  ? CashWiseTheme.espressoDark
+                  : CashWiseTheme.cream,
               borderRadius: BorderRadius.circular(26),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x40000000),
-                  blurRadius: 28,
-                  offset: Offset(6, 10),
-                ),
-              ],
+              border: Border.all(
+                color: store.isDarkMode
+                    ? CashWiseTheme.espressoBorder
+                    : CashWiseTheme.creamBorder,
+              ),
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(26),
@@ -1009,351 +1003,344 @@ class _HomeScreenState extends State<HomeScreen> {
               child: Material(
                 color: Colors.transparent,
                 child: AnimatedSlide(
-                offset: _drawerOpen
-                    ? Offset.zero
-                    : const Offset(-0.15, 0),
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeOut,
-                child: AnimatedOpacity(
-                  opacity: _drawerOpen ? 1 : 0,
-                  duration: const Duration(milliseconds: 200),
-                  child: ListView(
-                    padding: EdgeInsets.zero,
-                    children: [
-              // v7.2: a plain Container, NOT DrawerHeader —
-              // DrawerHeader has a fixed 161px height, so a name
-              // or email wrapping onto a second line overflowed
-              // and got clipped. This header grows to fit: the
-              // full name and the full email always show, wrapped
-              // over two lines at most, never with an ellipsis.
-              Container(
-                decoration: store.isDarkMode
-                    ? CashWiseTheme.headerGradientOf(context)
-                    : const BoxDecoration(
-                        color: Colors.white,
-                        border: Border(
-                          bottom: BorderSide(
-                            color: CashWiseTheme.tealMid,
-                            width: 2,
+                  offset: _drawerOpen ? Offset.zero : const Offset(-0.15, 0),
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeOut,
+                  child: AnimatedOpacity(
+                    opacity: _drawerOpen ? 1 : 0,
+                    duration: const Duration(milliseconds: 200),
+                    child: ListView(
+                      padding: EdgeInsets.zero,
+                      children: [
+                        // v7.2: a plain Container, NOT DrawerHeader —
+                        // DrawerHeader has a fixed 161px height, so a name
+                        // or email wrapping onto a second line overflowed
+                        // and got clipped. This header grows to fit: the
+                        // full name and the full email always show, wrapped
+                        // over two lines at most, never with an ellipsis.
+                        Container(
+                          decoration: store.isDarkMode
+                              ? CashWiseTheme.headerDecorationOf(context)
+                              : const BoxDecoration(
+                                  color: CashWiseTheme.cream,
+                                  border: Border(
+                                    bottom: BorderSide(
+                                      color: CashWiseTheme.creamBorder,
+                                    ),
+                                  ),
+                                ),
+                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              CircleAvatar(
+                                backgroundColor: store.isDarkMode
+                                    ? Colors.white.withValues(alpha: 0.2)
+                                    : CashWiseTheme.creamDeep,
+                                foregroundColor: store.isDarkMode
+                                    ? CashWiseTheme.creamText
+                                    : CashWiseTheme.espresso,
+                                child: Text(
+                                  store.userName.isNotEmpty
+                                      ? store.displayName[0].toUpperCase()
+                                      : 'C',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Text(
+                                store.displayBrand,
+                                style: TextStyle(
+                                  color: CashWiseTheme.heroText(context),
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              if (store.userName.isNotEmpty) ...[
+                                const SizedBox(height: 2),
+                                Text(
+                                  store.displayName,
+                                  maxLines: 2,
+                                  softWrap: true,
+                                  style: TextStyle(
+                                    color: CashWiseTheme.heroText(context),
+                                  ),
+                                ),
+                              ],
+                              if (store.userEmail.isNotEmpty) ...[
+                                Text(
+                                  store.userEmail,
+                                  maxLines: 2,
+                                  softWrap: true,
+                                  style: TextStyle(
+                                    color: CashWiseTheme.secondaryTextFor(
+                                      context,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ],
                           ),
                         ),
-                      ),
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    CircleAvatar(
-                      backgroundColor: store.isDarkMode
-                          ? Colors.white.withValues(alpha: 0.2)
-                          : CashWiseTheme.accentSoft,
-                      foregroundColor: store.isDarkMode
-                          ? Colors.white
-                          : CashWiseTheme.lightAccent,
-                      child: Text(
-                        store.userName.isNotEmpty
-                            ? store.displayName[0].toUpperCase()
-                            : 'C',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
+                        ListTile(
+                          leading: const Icon(Icons.home),
+                          title: Text(strings.home),
+                          onTap: () => Navigator.of(context).pop(),
                         ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      store.displayBrand,
-                      style: TextStyle(
-                        color: store.isDarkMode
-                            ? Colors.white
-                            : CashWiseTheme.darkText,
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    if (store.userName.isNotEmpty) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        store.displayName,
-                        maxLines: 2,
-                        softWrap: true,
-                        style: TextStyle(
-                          color: store.isDarkMode
-                              ? Colors.white
-                              : CashWiseTheme.darkText,
+                        // Reminders section — only reminders the user set
+                        // himself live in the drawer too (v7.1); tapping
+                        // one opens the full page.
+                        ExpansionTile(
+                          leading: const Icon(Icons.notifications_active),
+                          title: Text(strings.reminders),
+                          // Opening the section counts as seeing them:
+                          // the menu badge clears without having to open
+                          // and read every reminder.
+                          onExpansionChanged: (expanded) {
+                            if (expanded) store.markRemindersRead();
+                          },
+                          trailing: store.hasUnreadReminders
+                              ? CircleAvatar(
+                                  radius: 11,
+                                  backgroundColor: CashWiseTheme.danger,
+                                  child: Text(
+                                    '${store.unreadReminderCount}',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 11,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                )
+                              : null,
+                          children: [
+                            if (!store.hasCustomRemindersDue)
+                              ListTile(
+                                title: Text(strings.noReminders),
+                                enabled: false,
+                              )
+                            else ...[
+                              ...store.customRemindersDue.take(2).map(
+                                    (r) => ListTile(
+                                      leading:
+                                          const Icon(Icons.schedule, size: 18),
+                                      title: Text(store.customReminderText(r)),
+                                      onTap: () {
+                                        store.markRemindersRead();
+                                        Navigator.of(context).pop();
+                                        Navigator.of(context).push(
+                                          slideRoute(const RemindersScreen()),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                              ListTile(
+                                leading: const Icon(Icons.list),
+                                title: Text(strings.viewAllReminders),
+                                onTap: () {
+                                  store.markRemindersRead();
+                                  Navigator.of(context).pop();
+                                  Navigator.of(context).push(
+                                    slideRoute(const RemindersScreen()),
+                                  );
+                                },
+                              ),
+                            ],
+                          ],
                         ),
-                      ),
-                    ],
-                    if (store.userEmail.isNotEmpty) ...[
-                      Text(
-                        store.userEmail,
-                        maxLines: 2,
-                        softWrap: true,
-                        style: TextStyle(
-                          color: store.isDarkMode
-                              ? Colors.white70
-                              : CashWiseTheme.secondaryTextFor(
-                                  context),
+                        // Budget section — arrow opens Set budget, Add
+                        // Expense, Details, AI Predictor and Summary below it.
+                        ExpansionTile(
+                          leading: const Icon(Icons.account_balance_wallet),
+                          title: Text(strings.budget),
+                          children: [
+                            ListTile(
+                              leading: const Icon(Icons.edit),
+                              title: Text(strings.setMonthlyBudget),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                _openBudget();
+                              },
+                            ),
+                            ListTile(
+                              leading: const Icon(Icons.add),
+                              title: Text(strings.addExpense),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                _openAddExpense();
+                              },
+                            ),
+                            ListTile(
+                              leading: const Icon(Icons.bar_chart),
+                              title: Text(strings.details),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                _openDetails(0);
+                              },
+                            ),
+                            ListTile(
+                              leading: const Icon(Icons.psychology),
+                              title: Text(strings.aiPredictor),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                _openDetails(1);
+                              },
+                            ),
+                            ListTile(
+                              leading: const Icon(Icons.summarize),
+                              title: Text(strings.summary),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                _openDetails(2);
+                              },
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              ListTile(
-                leading: const Icon(Icons.home),
-                title: Text(strings.home),
-                onTap: () => Navigator.of(context).pop(),
-              ),
-              // Reminders section — only reminders the user set
-              // himself live in the drawer too (v7.1); tapping
-              // one opens the full page.
-              ExpansionTile(
-                leading: const Icon(Icons.notifications_active),
-                title: Text(strings.reminders),
-                // Opening the section counts as seeing them:
-                // the menu badge clears without having to open
-                // and read every reminder.
-                onExpansionChanged: (expanded) {
-                  if (expanded) store.markRemindersRead();
-                },
-                trailing: store.hasUnreadReminders
-                    ? CircleAvatar(
-                        radius: 11,
-                        backgroundColor: CashWiseTheme.danger,
-                        child: Text(
-                          '${store.unreadReminderCount}',
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.bold,
+                        // Loan Ledger section — arrow opens Receivables,
+                        // Payables, Details and Summary below it.
+                        ExpansionTile(
+                          leading: const Icon(Icons.handshake),
+                          title: Text(strings.udhar),
+                          children: [
+                            ListTile(
+                              leading: const Icon(Icons.call_received),
+                              title: Text(strings.moneyLent),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                _openLoanLedgerList(true);
+                              },
+                            ),
+                            ListTile(
+                              leading: const Icon(Icons.call_made),
+                              title: Text(strings.moneyBorrowed),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                _openLoanLedgerList(false);
+                              },
+                            ),
+                            ListTile(
+                              leading: const Icon(Icons.bar_chart),
+                              title: Text(strings.details),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                Navigator.of(context).push(
+                                  slideRoute(const UdharScreen()),
+                                );
+                              },
+                            ),
+                            ListTile(
+                              leading: const Icon(Icons.summarize),
+                              title: Text(strings.summary),
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                Navigator.of(context).push(
+                                  slideRoute(
+                                    const LoanLedgerSummaryScreen(),
+                                  ),
+                                );
+                              },
+                            ),
+                          ],
+                        ),
+                        // "Theme" label with the small coloured slider right
+                        // next to it; the slider carries the sun/moon icons.
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                          child: Row(
+                            children: [
+                              Text(
+                                strings.theme,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(child: ThemeSlider(store: store)),
+                            ],
                           ),
                         ),
-                      )
-                    : null,
-                children: [
-                  if (!store.hasCustomRemindersDue)
-                    ListTile(
-                      title: Text(strings.noReminders),
-                      enabled: false,
-                    )
-                  else ...[
-                    ...store.customRemindersDue.take(2).map(
-                      (r) => ListTile(
-                        leading: const Icon(Icons.schedule, size: 18),
-                        title: Text(store.customReminderText(r)),
-                        onTap: () {
-                          store.markRemindersRead();
-                          Navigator.of(context).pop();
-                          Navigator.of(context).push(
-                            slideRoute(const RemindersScreen()),
-                          );
-                        },
-                      ),
-                    ),
-                  ListTile(
-                    leading: const Icon(Icons.list),
-                    title: Text(strings.viewAllReminders),
-                    onTap: () {
-                      store.markRemindersRead();
-                      Navigator.of(context).pop();
-                      Navigator.of(context).push(
-                        slideRoute(const RemindersScreen()),
-                      );
-                    },
-                  ),
-                ],
-              ],
-              ),
-              // Budget section — arrow opens Set budget, Add
-              // Expense, Details, AI Predictor and Summary below it.
-              ExpansionTile(
-                leading: const Icon(Icons.account_balance_wallet),
-                title: Text(strings.budget),
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.edit),
-                    title: Text(strings.setMonthlyBudget),
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _openBudget();
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.add),
-                    title: Text(strings.addExpense),
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _openAddExpense();
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.bar_chart),
-                    title: Text(strings.details),
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _openDetails(0);
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.psychology),
-                    title: Text(strings.aiPredictor),
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _openDetails(1);
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.summarize),
-                    title: Text(strings.summary),
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _openDetails(2);
-                    },
-                  ),
-                ],
-              ),
-              // Loan Ledger section — arrow opens Receivables,
-              // Payables, Details and Summary below it.
-              ExpansionTile(
-                leading: const Icon(Icons.handshake),
-                title: Text(strings.udhar),
-                children: [
-                  ListTile(
-                    leading: const Icon(Icons.call_received),
-                    title: Text(strings.moneyLent),
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _openLoanLedgerList(true);
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.call_made),
-                    title: Text(strings.moneyBorrowed),
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      _openLoanLedgerList(false);
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.bar_chart),
-                    title: Text(strings.details),
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      Navigator.of(context).push(
-                        slideRoute(const UdharScreen()),
-                      );
-                    },
-                  ),
-                  ListTile(
-                    leading: const Icon(Icons.summarize),
-                    title: Text(strings.summary),
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      Navigator.of(context).push(
-                        slideRoute(
-                          const LoanLedgerSummaryScreen(),
+                        // PIN lock (v7.4, stretch): optional 4-digit lock
+                        // on app start — the switch opens the set/verify
+                        // dialog, so the drawer never shows the PIN.
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.lock_outline, size: 22),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  strings.pinLock,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              Switch(
+                                value: store.pinEnabled,
+                                onChanged: (value) => _togglePin(value),
+                              ),
+                            ],
+                          ),
                         ),
-                      );
-                    },
-                  ),
-                ],
-              ),
-              // "Theme" label with the small coloured slider right
-              // next to it; the slider carries the sun/moon icons.
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                child: Row(
-                  children: [
-                    Text(
-                      strings.theme,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(child: ThemeSlider(store: store)),
-                  ],
-                ),
-              ),
-              // PIN lock (v7.4, stretch): optional 4-digit lock
-              // on app start — the switch opens the set/verify
-              // dialog, so the drawer never shows the PIN.
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-                child: Row(
-                  children: [
-                    const Icon(Icons.lock_outline, size: 22),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        strings.pinLock,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
+                        ListTile(
+                          leading: const Icon(
+                            Icons.delete_forever,
+                            color: CashWiseTheme.danger,
+                          ),
+                          title: Text(strings.clearAllData),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            _confirmClearAll();
+                          },
                         ),
-                      ),
+                        ListTile(
+                          leading: const Icon(Icons.logout),
+                          title: Text(strings.logout),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            store.logout();
+                          },
+                        ),
+                        ListTile(
+                          leading: const Icon(Icons.history),
+                          title: Text(strings.history),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            Navigator.of(context).push(
+                              slideRoute(const HistoryScreen()),
+                            );
+                          },
+                        ),
+                        // Backup & Export (v7.4): the whole app as one
+                        // JSON backup, expenses as a CSV, import to
+                        // restore — here in the drawer, above About.
+                        ListTile(
+                          leading: const Icon(Icons.backup_outlined),
+                          title: Text(strings.backupExport),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            Navigator.of(context).push(
+                              slideRoute(const BackupScreen()),
+                            );
+                          },
+                        ),
+                        // About is last in the menu, at the very bottom.
+                        ListTile(
+                          leading: const Icon(Icons.info_outline),
+                          title: Text(strings.about),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            _showAboutDialog();
+                          },
+                        ),
+                      ],
                     ),
-                    Switch(
-                      value: store.pinEnabled,
-                      onChanged: (value) => _togglePin(value),
-                    ),
-                  ],
-                ),
-              ),
-              ListTile(
-                leading: const Icon(
-                  Icons.delete_forever,
-                  color: CashWiseTheme.danger,
-                ),
-                title: Text(strings.clearAllData),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  _confirmClearAll();
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.logout),
-                title: Text(strings.logout),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  store.logout();
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.history),
-                title: Text(strings.history),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  Navigator.of(context).push(
-                    slideRoute(const HistoryScreen()),
-                  );
-                },
-              ),
-              // Backup & Export (v7.4): the whole app as one
-              // JSON backup, expenses as a CSV, import to
-              // restore — here in the drawer, above About.
-              ListTile(
-                leading: const Icon(Icons.backup_outlined),
-                title: Text(strings.backupExport),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  Navigator.of(context).push(
-                    slideRoute(const BackupScreen()),
-                  );
-                },
-              ),
-              // About is last in the menu, at the very bottom.
-              ListTile(
-                leading: const Icon(Icons.info_outline),
-                title: Text(strings.about),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  _showAboutDialog();
-                },
-              ),
-                    ],
                   ),
                 ),
-              ),
               ),
             ),
           ),
@@ -1367,36 +1354,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Welcome hero — rich gradient + teal rule.
+                    // Welcome hero — flat warm surface with a thin
+                    // border, no gradient, no shadow (v7.16).
                     Container(
-                      // The welcome hero follows the theme too:
-                      // navy in dark mode, soft light blue in
-                      // light mode, with matching text colours.
                       decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: store.isDarkMode
-                              ? const [
-                                  Color(0xFF072E2E),
-                                  Color(0xFF0C4444),
-                                  Color(0xFF155E5E),
-                                ]
-                              : const [
-                                  Color(0xFFF5F2EB),
-                                  Color(0xFFE3EDE8),
-                                  Color(0xFFCDE4DA),
-                                ],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
+                        color: CashWiseTheme.heroBg(context),
                         borderRadius:
                             const BorderRadius.all(Radius.circular(24)),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x1F000000),
-                            blurRadius: 8,
-                            offset: Offset(0, 3),
-                          ),
-                        ],
+                        border: Border.all(
+                          color: CashWiseTheme.heroBorder(context),
+                        ),
                       ),
                       child: Stack(
                         children: [
@@ -1408,10 +1375,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               height: 140,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: (store.isDarkMode
-                                        ? Colors.white
-                                        : CashWiseTheme.tealMid)
-                                    .withValues(alpha: 0.12),
+                                color:
+                                    CashWiseTheme.camel.withValues(alpha: 0.12),
                               ),
                             ),
                           ),
@@ -1423,7 +1388,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               height: 90,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: CashWiseTheme.tealMid
+                                color: CashWiseTheme.bronze
                                     .withValues(alpha: 0.15),
                               ),
                             ),
@@ -1431,8 +1396,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           Padding(
                             padding: const EdgeInsets.all(24),
                             child: Column(
-                              crossAxisAlignment:
-                                  CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(14),
@@ -1443,32 +1407,25 @@ class _HomeScreenState extends State<HomeScreen> {
                                     fit: BoxFit.cover,
                                   ),
                                 ),
-                          const SizedBox(height: 12),
-                          Text(
-                            store.userName.isNotEmpty
-                                ? strings.welcomeName(store.displayName)
-                                : strings.welcomeTitle,
-                            style: TextStyle(
-                              color: store.isDarkMode
-                                  ? Colors.white
-                                  : CashWiseTheme.darkText,
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          Container(
-                            height: 2,
-                            width: 48,
-                            color: CashWiseTheme.tealMid,
-                          ),
-                          const SizedBox(height: 12),
+                                const SizedBox(height: 12),
+                                Text(
+                                  store.userName.isNotEmpty
+                                      ? strings.welcomeName(store.displayName)
+                                      : strings.welcomeTitle,
+                                  style:
+                                      CashWiseTheme.heading(context, size: 24),
+                                ),
+                                const SizedBox(height: 8),
+                                Container(
+                                  height: 2,
+                                  width: 48,
+                                  color: CashWiseTheme.bronze,
+                                ),
+                                const SizedBox(height: 12),
                                 Text(
                                   strings.welcomeSubtitle,
                                   style: TextStyle(
-                                    color: store.isDarkMode
-                                        ? Colors.white
-                                        : CashWiseTheme.darkText,
+                                    color: CashWiseTheme.heroText(context),
                                     fontSize: 15,
                                   ),
                                 ),
@@ -1487,17 +1444,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     const SizedBox(height: 16),
                     Text(
                       strings.categories,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: CashWiseTheme.heading(context, size: 16),
                     ),
                     const SizedBox(height: 12),
                     _categoryCard(
                       label: strings.budget,
                       icon: Icons.account_balance_wallet,
-                      tint: const Color(0xFFE3EDE8),
-                      iconColor: const Color(0xFF0C4444),
+                      tint: CashWiseTheme.actionTint(context),
+                      iconColor: CashWiseTheme.actionIcon(context),
                       preview: store.hasBudget
                           ? '${strings.budget}: '
                               '${store.formatAmount(store.monthlyBudgetPkr)}'
@@ -1545,10 +1499,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     _categoryCard(
                       label: strings.udhar,
                       icon: Icons.handshake,
-                      tint: const Color(0xFFF5F2EB),
-                      iconColor: const Color(0xFF0F766E),
-                      preview:
-                          '${strings.moneyLent}: '
+                      tint: CashWiseTheme.actionTint(context),
+                      iconColor: CashWiseTheme.actionIcon(context),
+                      preview: '${strings.moneyLent}: '
                           '${store.formatAmount(store.totalLentOutstanding)}'
                           ' • ${strings.moneyBorrowed}: '
                           '${store.formatAmount(store.totalBorrowedOutstanding)}',
@@ -1585,8 +1538,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           icon: Icons.summarize,
                           onTap: () {
                             Navigator.of(context).push(
-                              slideRoute(
-                                  const LoanLedgerSummaryScreen()),
+                              slideRoute(const LoanLedgerSummaryScreen()),
                             );
                           },
                         ),

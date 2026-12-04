@@ -78,7 +78,7 @@ class CategoryCapBreakdownCard extends StatelessWidget {
                             height: 12,
                             decoration: BoxDecoration(
                               color: categoryChartColors[status.category] ??
-                                  CashWiseTheme.secondaryText,
+                                  CashWiseTheme.taupe,
                               shape: BoxShape.circle,
                             ),
                           ),

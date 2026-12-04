@@ -138,7 +138,7 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.addReminder),
       ),
@@ -199,8 +199,8 @@ class _AddReminderScreenState extends State<AddReminderScreen> {
                       labelStyle: TextStyle(
                         color: Theme.of(context).brightness ==
                                 Brightness.dark
-                            ? CashWiseTheme.darkSecondaryText
-                            : CashWiseTheme.secondaryText,
+                            ? CashWiseTheme.taupeLight
+                            : CashWiseTheme.taupe,
                       ),
                     ),
                   ] else ...[

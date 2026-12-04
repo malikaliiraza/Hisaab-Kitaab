@@ -23,21 +23,28 @@ IconData categoryIcon(String category) {
   }
 }
 
+/// One fixed warm colour per category, shared by the home list,
+/// the detail page, the statistics page and the pie chart. Muted
+/// warm tones only — burnt sienna, bronze, amber, terracotta,
+/// deep red, dark brass, warm stone — so they read on the warm
+/// cream page and on dark espresso, and white pie-slice labels
+/// stay readable on every slice. (v7.16: the old teal/sky/violet/
+/// pink/indigo set is gone with Theme 4.)
 Color categoryColor(String category) {
   switch (category) {
     case 'Food':
-      return const Color(0xFFEA580C);
+      return const Color(0xFF9A3412);
     case 'Transport':
-      return const Color(0xFF0F766E);
+      return const Color(0xFF7C5A3A);
     case 'Bills':
-      return const Color(0xFFF59E0B);
+      return const Color(0xFF92400E);
     case 'Shopping':
-      return const Color(0xFFDB2777);
+      return const Color(0xFF9C4A2F);
     case 'Health':
-      return const Color(0xFFDC2626);
+      return const Color(0xFF991B1B);
     case 'Education':
-      return const Color(0xFF0D9488);
+      return const Color(0xFF6B4E2A);
     default:
-      return const Color(0xFF64748B);
+      return const Color(0xFF57534E);
   }
 }

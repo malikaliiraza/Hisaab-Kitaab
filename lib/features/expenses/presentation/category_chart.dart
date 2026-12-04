@@ -12,18 +12,20 @@ import 'package:flutter/material.dart';
 import '../../../core/theme.dart';
 import '../data/expense_store.dart';
 
-/// One fixed colour per category (English key). Emerald leads, matching
-/// the Clean Light theme; the other six are distinct so slices and the
-/// legend stay readable. Colours never change with locale — only the
-/// category names and amounts do.
+/// One fixed colour per category (English key). Warm and muted,
+/// matching [categoryColor] in category_style.dart, so slices and
+/// the legend stay readable on the warm cream page and on dark
+/// espresso — and white percentage labels stay readable on every
+/// slice. Colours never change with locale — only the category
+/// names and amounts do.
 const Map<String, Color> categoryChartColors = {
-  'Food': Color(0xFF059669), // emerald — theme primary
-  'Transport': Color(0xFF0EA5E9), // sky
-  'Bills': Color(0xFFF59E0B), // amber
-  'Shopping': Color(0xFF8B5CF6), // violet
-  'Health': Color(0xFFEC4899), // pink
-  'Education': Color(0xFF6366F1), // indigo
-  'Other': Color(0xFF64748B), // slate
+  'Food': Color(0xFF9A3412), // burnt sienna
+  'Transport': Color(0xFF7C5A3A), // warm bronze-brown
+  'Bills': Color(0xFF92400E), // amber brown
+  'Shopping': Color(0xFF9C4A2F), // terracotta
+  'Health': Color(0xFF991B1B), // deep red
+  'Education': Color(0xFF6B4E2A), // dark brass
+  'Other': Color(0xFF57534E), // warm stone
 };
 
 /// Pie chart of spending by category + legend, in the current locale.
@@ -46,9 +48,8 @@ class CategoryChartCard extends StatelessWidget {
 
   Map<String, double> _totalsByCategory() {
     final totals = <String, double>{};
-    final list = budgetId == null
-        ? store.expenses
-        : store.expensesForBudget(budgetId!);
+    final list =
+        budgetId == null ? store.expenses : store.expensesForBudget(budgetId!);
     for (final expense in list) {
       totals[expense.category] =
           (totals[expense.category] ?? 0) + expense.amountPkr;
@@ -63,18 +64,15 @@ class CategoryChartCard extends StatelessWidget {
     final totals = _totalsByCategory();
     if (totals.isEmpty) return const SizedBox.shrink();
 
-    final list = budgetId == null
-        ? store.expenses
-        : store.expensesForBudget(budgetId!);
-    final totalSpent =
-        list.fold(0.0, (sum, e) => sum + e.amountPkr);
+    final list =
+        budgetId == null ? store.expenses : store.expensesForBudget(budgetId!);
+    final totalSpent = list.fold(0.0, (sum, e) => sum + e.amountPkr);
     // Biggest slice first, so the legend reads in spending order.
     final entries = totals.entries.toList()
       ..sort((a, b) => b.value.compareTo(a.value));
-    final secondary =
-        Theme.of(context).brightness == Brightness.dark
-            ? CashWiseTheme.darkSecondaryText
-            : CashWiseTheme.secondaryText;
+    final secondary = Theme.of(context).brightness == Brightness.dark
+        ? CashWiseTheme.taupeLight
+        : CashWiseTheme.taupe;
 
     return Card(
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -103,8 +101,8 @@ class CategoryChartCard extends StatelessWidget {
                         totalSpent <= 0 ? 0 : entry.value / totalSpent;
                     return PieChartSectionData(
                       value: entry.value,
-                      color: categoryChartColors[entry.key] ??
-                          CashWiseTheme.secondaryText,
+                      color:
+                          categoryChartColors[entry.key] ?? CashWiseTheme.taupe,
                       radius: 64,
                       showTitle: fraction >= 0.05,
                       title: '${(fraction * 100).round()}%',
@@ -123,8 +121,7 @@ class CategoryChartCard extends StatelessWidget {
             // amount next to its name — name flexes, amount is
             // a fixed right-aligned column, so nothing overlaps.
             ...entries.map((entry) {
-              final fraction =
-                  totalSpent <= 0 ? 0 : entry.value / totalSpent;
+              final fraction = totalSpent <= 0 ? 0 : entry.value / totalSpent;
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(
@@ -134,7 +131,7 @@ class CategoryChartCard extends StatelessWidget {
                       height: 12,
                       decoration: BoxDecoration(
                         color: categoryChartColors[entry.key] ??
-                            CashWiseTheme.secondaryText,
+                            CashWiseTheme.taupe,
                         shape: BoxShape.circle,
                       ),
                     ),

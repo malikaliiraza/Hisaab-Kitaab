@@ -27,8 +27,8 @@ class BudgetHomeScreen extends StatelessWidget {
 
   static Color _secondary(BuildContext context) =>
       Theme.of(context).brightness == Brightness.dark
-          ? CashWiseTheme.darkSecondaryText
-          : CashWiseTheme.secondaryText;
+          ? CashWiseTheme.taupeLight
+          : CashWiseTheme.taupe;
 
   /// Primary button (v7.2): fixed 48dp, label fully visible —
   /// FittedBox scaleDown, one line, never ellipsised.
@@ -44,13 +44,9 @@ class BudgetHomeScreen extends StatelessWidget {
         height: 48,
         child: Container(
           decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: enabled
-                  ? const [Color(0xFF0C4444), Color(0xFF0F766E)]
-                  : const [Color(0xFF9CA3AF), Color(0xFF6B7280)],
-              begin: Alignment.centerLeft,
-              end: Alignment.centerRight,
-            ),
+            color: enabled
+                ? CashWiseTheme.primaryButtonBg(context)
+                : const Color(0xFF9CA3AF),
             borderRadius: BorderRadius.circular(14),
           ),
           child: Material(
@@ -67,8 +63,8 @@ class BudgetHomeScreen extends StatelessWidget {
                       label,
                       maxLines: 1,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: CashWiseTheme.primaryButtonFg(context),
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -108,8 +104,7 @@ class BudgetHomeScreen extends StatelessWidget {
           child: Row(
             children: [
               CircleAvatar(
-                backgroundColor:
-                    isDark ? CashWiseTheme.darkCard : tint,
+                backgroundColor: isDark ? CashWiseTheme.espressoCard : tint,
                 foregroundColor: iconColor,
                 child: Icon(icon, size: 20),
               ),
@@ -149,7 +144,7 @@ class BudgetHomeScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(strings.budget),
       ),
@@ -211,8 +206,7 @@ class BudgetHomeScreen extends StatelessWidget {
                           final fraction = b.amount <= 0
                               ? 0.0
                               : (spent / b.amount).clamp(0.0, 1.0);
-                          final isActive =
-                              b.id == store.activeBudgetId;
+                          final isActive = b.id == store.activeBudgetId;
                           return Card(
                             margin: const EdgeInsets.only(bottom: 12),
                             child: InkWell(
@@ -231,8 +225,7 @@ class BudgetHomeScreen extends StatelessWidget {
                               child: Padding(
                                 padding: const EdgeInsets.all(20),
                                 child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
                                       children: [
@@ -249,25 +242,23 @@ class BudgetHomeScreen extends StatelessWidget {
                                         ),
                                         if (isActive)
                                           Container(
-                                            padding:
-                                                const EdgeInsets.symmetric(
+                                            padding: const EdgeInsets.symmetric(
                                               horizontal: 10,
                                               vertical: 4,
                                             ),
                                             decoration: BoxDecoration(
                                               color: CashWiseTheme
-                                                  .lightAccent
-                                                  .withValues(alpha: 0.15),
+                                                  .primaryButtonBg(context),
                                               borderRadius:
                                                   BorderRadius.circular(20),
                                             ),
                                             child: Text(
                                               strings.active,
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                 fontSize: 12,
                                                 fontWeight: FontWeight.bold,
                                                 color: CashWiseTheme
-                                                    .lightAccent,
+                                                    .primaryButtonFg(context),
                                               ),
                                             ),
                                           ),
@@ -285,18 +276,15 @@ class BudgetHomeScreen extends StatelessWidget {
                                     ),
                                     AmountRow(
                                       label: strings.spentThisMonth,
-                                      amount:
-                                          store.formatAmount(spent),
+                                      amount: store.formatAmount(spent),
                                     ),
                                     AmountRow(
                                       label: strings.remaining,
-                                      amount: store
-                                          .formatAmount(remaining),
+                                      amount: store.formatAmount(remaining),
                                     ),
                                     const SizedBox(height: 10),
                                     ClipRRect(
-                                      borderRadius:
-                                          BorderRadius.circular(8),
+                                      borderRadius: BorderRadius.circular(8),
                                       child: LinearProgressIndicator(
                                         value: fraction,
                                         minHeight: 10,
@@ -309,8 +297,7 @@ class BudgetHomeScreen extends StatelessWidget {
                                               ? CashWiseTheme.danger
                                               : fraction >= 0.8
                                                   ? CashWiseTheme.warning
-                                                  : CashWiseTheme
-                                                      .lightAccent,
+                                                  : CashWiseTheme.camel,
                                         ),
                                       ),
                                     ),
@@ -343,8 +330,7 @@ class BudgetHomeScreen extends StatelessWidget {
                   if (store.recurringPostedToday > 0) ...[
                     Card(
                       margin: const EdgeInsets.only(bottom: 12),
-                      color: Theme.of(context).brightness ==
-                              Brightness.dark
+                      color: Theme.of(context).brightness == Brightness.dark
                           ? const Color(0xFF123B2E)
                           : const Color(0xFFECFDF5),
                       child: Padding(
@@ -384,8 +370,7 @@ class BudgetHomeScreen extends StatelessWidget {
                         ),
                       ),
                       TextButton.icon(
-                        onPressed: () =>
-                            showRecurringRuleSheet(context),
+                        onPressed: () => showRecurringRuleSheet(context),
                         icon: const Icon(Icons.add, size: 20),
                         label: FittedBox(
                           fit: BoxFit.scaleDown,
@@ -429,13 +414,13 @@ class BudgetHomeScreen extends StatelessWidget {
                             child: Row(
                               children: [
                                 CircleAvatar(
-                                  backgroundColor: Theme.of(context)
-                                              .brightness ==
-                                          Brightness.dark
-                                      ? CashWiseTheme.darkCard
-                                      : const Color(0xFFE3EDE8),
+                                  backgroundColor:
+                                      Theme.of(context).brightness ==
+                                              Brightness.dark
+                                          ? CashWiseTheme.espressoCard
+                                          : CashWiseTheme.creamDeep,
                                   foregroundColor:
-                                      const Color(0xFF0C4444),
+                                      CashWiseTheme.actionIcon(context),
                                   child: const Icon(
                                     Icons.repeat,
                                     size: 20,
@@ -472,14 +457,13 @@ class BudgetHomeScreen extends StatelessWidget {
                                       // Paused badge while the rule is paused.
                                       if (rule.paused)
                                         Container(
-                                          padding:
-                                              const EdgeInsets.symmetric(
+                                          padding: const EdgeInsets.symmetric(
                                             horizontal: 8,
                                             vertical: 2,
                                           ),
                                           decoration: BoxDecoration(
-                                            color: Theme.of(context)
-                                                            .brightness ==
+                                            color:
+                                                Theme.of(context).brightness ==
                                                         Brightness.dark
                                                     ? const Color(0xFF451A03)
                                                     : const Color(0xFFFEF3C7),
@@ -491,8 +475,7 @@ class BudgetHomeScreen extends StatelessWidget {
                                             style: const TextStyle(
                                               fontSize: 12,
                                               fontWeight: FontWeight.bold,
-                                              color:
-                                                  CashWiseTheme.warning,
+                                              color: CashWiseTheme.warning,
                                             ),
                                           ),
                                         )
@@ -543,8 +526,7 @@ class BudgetHomeScreen extends StatelessWidget {
                                 IconButton(
                                   icon: const Icon(Icons.edit, size: 20),
                                   tooltip: strings.editRecurring,
-                                  onPressed: () =>
-                                      showRecurringRuleSheet(
+                                  onPressed: () => showRecurringRuleSheet(
                                     context,
                                     rule: rule,
                                   ),
@@ -557,8 +539,7 @@ class BudgetHomeScreen extends StatelessWidget {
                                   ),
                                   tooltip: strings.delete,
                                   onPressed: () async {
-                                    final confirmed =
-                                        await confirmDelete(
+                                    final confirmed = await confirmDelete(
                                       context,
                                       strings,
                                       strings.deleteRecurringConfirm,
@@ -588,8 +569,8 @@ class BudgetHomeScreen extends StatelessWidget {
                     context: context,
                     label: strings.setMonthlyBudget,
                     icon: Icons.edit,
-                    tint: const Color(0xFFE3EDE8),
-                    iconColor: const Color(0xFF0C4444),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () {
                       Navigator.of(context).push(
                         slideRoute(const BudgetScreen()),
@@ -600,8 +581,8 @@ class BudgetHomeScreen extends StatelessWidget {
                     context: context,
                     label: strings.addExpense,
                     icon: Icons.add,
-                    tint: const Color(0xFFECFDF5),
-                    iconColor: const Color(0xFF047857),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () {
                       Navigator.of(context).push(
                         slideRoute(const AddExpenseScreen()),
@@ -612,24 +593,24 @@ class BudgetHomeScreen extends StatelessWidget {
                     context: context,
                     label: strings.details,
                     icon: Icons.bar_chart,
-                    tint: const Color(0xFFF5F3FF),
-                    iconColor: const Color(0xFF6D28D9),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () => openDetails(0),
                   ),
                   _actionRow(
                     context: context,
                     label: strings.aiPredictor,
                     icon: Icons.psychology,
-                    tint: const Color(0xFFE3EDE8),
-                    iconColor: const Color(0xFF0F766E),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () => openDetails(1),
                   ),
                   _actionRow(
                     context: context,
                     label: strings.summary,
                     icon: Icons.summarize,
-                    tint: const Color(0xFFE0E7FF),
-                    iconColor: const Color(0xFF3730A3),
+                    tint: CashWiseTheme.actionTint(context),
+                    iconColor: CashWiseTheme.actionIcon(context),
                     onTap: () => openDetails(2),
                   ),
                 ],

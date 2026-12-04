@@ -38,20 +38,15 @@ class CashFlowPredictorCard extends StatelessWidget {
     // number comes from that budget alone.
     final scopedBudget = budgetId == null
         ? store.activeBudget
-        : store.budgets
-            .where((b) => b.id == budgetId)
-            .firstOrNull ??
+        : store.budgets.where((b) => b.id == budgetId).firstOrNull ??
             store.activeBudget;
-    final scopedExpenses = budgetId == null
-        ? store.expenses
-        : store.expensesForBudget(budgetId!);
+    final scopedExpenses =
+        budgetId == null ? store.expenses : store.expensesForBudget(budgetId!);
     final scopedBudgetAmount = scopedBudget?.amount ?? 0;
-    final scopedSpent = scopedExpenses.fold(
-        0.0, (sum, e) => sum + e.amountPkr);
+    final scopedSpent = scopedExpenses.fold(0.0, (sum, e) => sum + e.amountPkr);
     final scopedRemaining = scopedBudgetAmount - scopedSpent;
-    final scopedFraction = scopedBudgetAmount <= 0
-        ? 0.0
-        : scopedSpent / scopedBudgetAmount;
+    final scopedFraction =
+        scopedBudgetAmount <= 0 ? 0.0 : scopedSpent / scopedBudgetAmount;
     final scopedDailyAverage = scopedBudget == null
         ? store.dailyAverageSpend
         : store.budgetDailyAverage(scopedBudget);
@@ -78,9 +73,7 @@ class CashFlowPredictorCard extends StatelessWidget {
     final alreadySpent = scopedFraction >= 1;
 
     final statusColor = !hasExpenses
-        ? (isDark
-            ? CashWiseTheme.darkSecondaryText
-            : CashWiseTheme.secondaryText)
+        ? (isDark ? CashWiseTheme.taupeLight : CashWiseTheme.taupe)
         : alreadySpent || willRunOut
             ? CashWiseTheme.danger
             : CashWiseTheme.accentFor(context);
@@ -127,7 +120,7 @@ class CashFlowPredictorCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isDark
                       ? const Color(0xFF451A03)
-                      : const Color(0xFFE3EDE8),
+                      : const Color(0xFFFEF3C7),
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: isDark
@@ -224,13 +217,9 @@ class _PrimaryButton extends StatelessWidget {
       opacity: enabled ? 1 : 0.45,
       child: Container(
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: enabled
-                ? const [Color(0xFF0C4444), Color(0xFF0F766E)]
-                : const [Color(0xFF9CA3AF), Color(0xFF6B7280)],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
-          ),
+          color: enabled
+              ? CashWiseTheme.primaryButtonBg(context)
+              : const Color(0xFF9CA3AF),
           borderRadius: BorderRadius.circular(14),
         ),
         child: Material(
@@ -247,8 +236,8 @@ class _PrimaryButton extends StatelessWidget {
                     label,
                     maxLines: 1,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style: TextStyle(
+                      color: CashWiseTheme.primaryButtonFg(context),
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
