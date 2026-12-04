@@ -258,7 +258,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: const TextStyle(
                             fontSize: 13,
                             height: 1.0,
-                            color: CashWiseTheme.secondaryText,
+                            color: CashWiseTheme.taupe,
                           ),
                         ),
                         const SizedBox(height: 6),

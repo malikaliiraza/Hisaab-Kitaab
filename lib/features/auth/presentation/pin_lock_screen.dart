@@ -45,7 +45,7 @@ class _PinLockScreenState extends State<PinLockScreen> {
     return Scaffold(
       appBar: AppBar(
         flexibleSpace: Container(
-          decoration: CashWiseTheme.headerGradientOf(context),
+          decoration: CashWiseTheme.headerDecorationOf(context),
         ),
         title: Text(store.displayBrand),
       ),

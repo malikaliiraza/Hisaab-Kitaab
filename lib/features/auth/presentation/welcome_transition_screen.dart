@@ -1,19 +1,21 @@
-// Hisaab Kitaab — animated welcome screen (v7.3).
+// Hisaab Kitaab — animated welcome screen (v7.16).
 //
 // Shown on EVERY app open, and right after an account is created or
 // the user signs in, before the home page. The artwork is the wallet
 // + phone from the Hisaab Kitaab launch card
 // (assets/welcome_wallet.png / assets/welcome_phone.png): the wallet scales in, the phone
-// rises OUT of the wallet and its screen lights up with a gold glow,
-// then the home page grows out of the phone screen to full screen and
-// takes over after ~2 seconds.
+// rises OUT of the wallet, then the home page grows out of the phone
+// screen to full screen and takes over after ~2 seconds. No glow:
+// the phone simply rises, flat and quiet.
 //
-// The PNGs were cut from the launch card and their navy card
-// background was flattened to the transition background
-// (0xFF0C4444) so the crop rectangles are invisible; the wallet's
-// navy body is preserved inside its gold outline. The screen is
-// deep midnight teal in both light and dark mode, so the artwork
-// always sits on the colour it was cleaned against.
+// The PNGs were cut from the launch card and their backdrop was
+// flattened to the transition background (0xFF241B12, warm dark
+// espresso since v7.16 — teal before that) so the crop rectangles
+// are invisible; the wallet's navy body is preserved inside its
+// gold outline, and the phone's own teal body is part of the logo
+// artwork. The screen is warm dark espresso in both light and dark
+// mode, so the artwork always sits on the colour it was cleaned
+// against.
 
 import 'dart:async';
 
@@ -23,13 +25,13 @@ import 'package:provider/provider.dart';
 import '../../../core/theme.dart';
 import '../../expenses/data/expense_store.dart';
 
-/// Deep midnight teal (v7.3 theme-4 anchor): the transition
+/// Warm dark espresso (v7.16 Interim theme): the transition
 /// background, and the colour the wallet/phone PNGs were cleaned
 /// against — the two must stay identical.
-const Color _midnightTeal = Color(0xFF0C4444);
+const Color _transitionBg = Color(0xFF241B12);
 
-/// Soft pearl (v7.3 theme-4 anchor): welcome text on the teal.
-const Color _pearl = Color(0xFFF5F2EB);
+/// Warm cream: welcome text on the dark espresso.
+const Color _creamText = Color(0xFFEFE7D8);
 
 class WelcomeTransitionScreen extends StatefulWidget {
   const WelcomeTransitionScreen({super.key});
@@ -46,9 +48,8 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
   late final Animation<double> _walletScale;
   late final Animation<double> _walletFade;
   // The phone rising out of the wallet (0 = hidden inside it,
-  // 1 = fully risen) and its screen lighting up.
+  // 1 = fully risen).
   late final Animation<double> _rise;
-  late final Animation<double> _glow;
   // The home content growing out of the phone screen.
   late final Animation<double> _reveal;
   late final Animation<double> _fade;
@@ -78,12 +79,6 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
       CurvedAnimation(
         parent: _controller,
         curve: const Interval(0.3, 0.68, curve: Curves.easeOutCubic),
-      ),
-    );
-    _glow = Tween<double>(begin: 0, end: 1).animate(
-      CurvedAnimation(
-        parent: _controller,
-        curve: const Interval(0.55, 0.85, curve: Curves.easeOut),
       ),
     );
     _reveal = Tween<double>(begin: 0, end: 1).animate(
@@ -128,28 +123,11 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
     super.dispose();
   }
 
-  /// Gold radial glow, used behind the phone as its screen lights
-  /// up and at the wallet's mouth as the phone rises out of it.
-  Widget _goldGlow(double width, double height) {
-    return Container(
-      width: width,
-      height: height,
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-          colors: [
-            CashWiseTheme.gold.withValues(alpha: 0.45),
-            CashWiseTheme.gold.withValues(alpha: 0),
-          ],
-        ),
-      ),
-    );
-  }
-
   /// The wallet with the phone rising out of it.
   ///
   /// The phone is painted first and the wallet over it, so the
   /// phone's lower half stays hidden inside the wallet until it
-  /// rises; the wallet PNG's background is the same midnight teal
+  /// rises; the wallet PNG's background is the same warm espresso
   /// as the screen, so the overlap reads as occlusion, not a box.
   /// Every Positioned here is a direct Stack child.
   Widget _buildWalletAndPhone() {
@@ -163,15 +141,6 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
           child: Stack(
             clipBehavior: Clip.none,
             children: [
-              // Glow behind the phone: the screen lighting up.
-              Positioned(
-                left: 10,
-                top: -20,
-                child: Opacity(
-                  opacity: _glow.value,
-                  child: _goldGlow(260, 300),
-                ),
-              ),
               // The phone, rising out of the wallet.
               Positioned(
                 left: 65,
@@ -187,23 +156,13 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
                       width: 150,
                       height: 258,
                       fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) =>
-                          const Icon(
+                      errorBuilder: (context, error, stackTrace) => const Icon(
                         Icons.smartphone,
                         size: 120,
-                        color: _pearl,
+                        color: _creamText,
                       ),
                     ),
                   ),
-                ),
-              ),
-              // Gold glow at the wallet's mouth as the phone rises.
-              Positioned(
-                left: 55,
-                top: 100,
-                child: Opacity(
-                  opacity: rise * 0.8,
-                  child: _goldGlow(170, 60),
                 ),
               ),
               // The wallet, scaled in over the phone's lower half.
@@ -221,11 +180,10 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
                       width: 250,
                       height: 272,
                       fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) =>
-                          const Icon(
+                      errorBuilder: (context, error, stackTrace) => const Icon(
                         Icons.account_balance_wallet,
                         size: 120,
-                        color: _pearl,
+                        color: _creamText,
                       ),
                     ),
                   ),
@@ -244,7 +202,7 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
     final strings = store.strings;
 
     return Scaffold(
-      backgroundColor: _midnightTeal,
+      backgroundColor: _transitionBg,
       body: Stack(
         fit: StackFit.expand,
         children: [
@@ -255,8 +213,7 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
               animation: _reveal,
               builder: (context, _) {
                 final artOpacity =
-                    (1 - ((_reveal.value - 0.65) / 0.35))
-                        .clamp(0.0, 1.0);
+                    (1 - ((_reveal.value - 0.65) / 0.35)).clamp(0.0, 1.0);
                 return Opacity(
                   opacity: artOpacity,
                   child: _buildWalletAndPhone(),
@@ -276,7 +233,7 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
                   scale: 0.12 + 0.88 * _reveal.value,
                   alignment: const Alignment(0, -0.2),
                   child: Container(
-                    color: _midnightTeal,
+                    color: _transitionBg,
                     alignment: Alignment.center,
                     child: Padding(
                       padding: const EdgeInsets.all(32),
@@ -289,14 +246,13 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
                               position: _slide,
                               child: Text(
                                 store.userName.isNotEmpty
-                                    ? strings
-                                        .welcomeName(store.displayName)
+                                    ? strings.welcomeName(store.displayName)
                                     : strings.welcomeTitle,
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   fontSize: 26,
                                   fontWeight: FontWeight.bold,
-                                  color: _pearl,
+                                  color: _creamText,
                                 ),
                               ),
                             ),
@@ -309,8 +265,7 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontSize: 15,
-                                color:
-                                    _pearl.withValues(alpha: 0.75),
+                                color: _creamText.withValues(alpha: 0.75),
                               ),
                             ),
                           ),
@@ -326,9 +281,8 @@ class _WelcomeTransitionScreenState extends State<WelcomeTransitionScreen>
                                   width: 120 * _barWidth.value,
                                   height: 4,
                                   decoration: BoxDecoration(
-                                    color: CashWiseTheme.gold,
-                                    borderRadius:
-                                        BorderRadius.circular(2),
+                                    color: CashWiseTheme.camelSoft,
+                                    borderRadius: BorderRadius.circular(2),
                                   ),
                                 ),
                               ),
