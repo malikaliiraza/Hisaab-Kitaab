@@ -5,7 +5,7 @@
 // 6 rows x 7 days (42 cells) — leading and trailing days of
 // the neighbouring months fill the spare cells, so the dialog
 // never grows or shrinks as the days change. Rounded 24px,
-// the theme's colours (deep teal in light mode, light teal in
+// the theme's colours (bronze in light mode, soft camel in
 // dark mode), professional Inter type. Used everywhere the
 // user picks a date: Add Expense, expense edit, Udhar.
 
@@ -117,9 +117,7 @@ class _FixedCalendarDialogState extends State<_FixedCalendarDialog> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final isUrdu =
         Localizations.localeOf(context).languageCode == 'ur';
-    final accent =
-        isDark ? const Color(0xFF5EEAD4) : CashWiseTheme.lightAccent;
-    final today = DateTime.now();
+        final accent = isDark ? CashWiseTheme.camelSoft : CashWiseTheme.camel;
     final todayDay = DateTime(today.year, today.month, today.day);
     const monthNames = [
       'January',
@@ -197,8 +195,8 @@ class _FixedCalendarDialogState extends State<_FixedCalendarDialog> {
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: isDark
-                                  ? CashWiseTheme.darkSecondaryText
-                                  : CashWiseTheme.secondaryText,
+                                  ? CashWiseTheme.taupeLight
+                                  : CashWiseTheme.taupe,
                             ),
                           ),
                         ),
@@ -258,13 +256,13 @@ class _FixedCalendarDialogState extends State<_FixedCalendarDialog> {
                                   ? FontWeight.bold
                                   : FontWeight.normal,
                               color: isSelected
-                                  ? Colors.white
+                                  ? CashWiseTheme.espresso
                                   : !enabled
-                                      ? CashWiseTheme.secondaryText
+                                      ? CashWiseTheme.taupe
                                           .withValues(alpha: 0.25)
                                       : inMonth
                                           ? null
-                                          : CashWiseTheme.secondaryText
+                                          : CashWiseTheme.taupe
                                               .withValues(alpha: 0.5),
                             ),
                           ),
@@ -312,7 +310,7 @@ class _FixedCalendarDialogState extends State<_FixedCalendarDialog> {
 /// A stylish fixed-size time picker, matching the calendar
 /// (v6.0, v7.2): hour + minute + AM/PM as THREE SCROLL WHEELS
 /// — flick or drag to spin through the values, the selected one
-/// big and clear on a teal band that exactly fits one row, so
+/// big and clear on a camel band that exactly fits one row, so
 /// nothing is clipped. In Urdu mode the digits and AM/PM labels
 /// are Urdu too. Used for due times and payment times.
 Future<TimeOfDay?> showStyledTimePicker({
@@ -382,7 +380,7 @@ class _FixedTimeDialogState extends State<_FixedTimeDialog> {
   }
 
   /// One scroll wheel (v7.2): itemExtent, row height, font size
-  /// and the teal selection band all agree at 56dp, so the
+  /// and the camel selection band all agree at 56dp, so the
   /// selected row is FULLY visible — the selected digits are
   /// 30sp inside a 56dp row, never clipped by the band.
   /// [labels] are the strings shown per index (digits for hour
@@ -424,8 +422,8 @@ class _FixedTimeDialogState extends State<_FixedTimeDialog> {
                   color: isSelected
                       ? accent
                       : (Theme.of(context).brightness == Brightness.dark
-                          ? CashWiseTheme.darkSecondaryText
-                          : CashWiseTheme.secondaryText),
+                          ? CashWiseTheme.taupeLight
+                          : CashWiseTheme.taupe),
                 ),
               ),
             );
@@ -471,7 +469,7 @@ class _FixedTimeDialogState extends State<_FixedTimeDialog> {
                 ],
               ),
               const SizedBox(height: 20),
-              // Scroll wheels with a teal band on the selected row
+              // Scroll wheels with a camel band on the selected row
               // (v7.2): hour + minute + AM/PM as a THIRD wheel —
               // no AM/PM toggle buttons any more. The band is
               // 56dp, exactly one itemExtent tall, so the
