@@ -1,4 +1,5 @@
 # Hisaab Kitaab (حساب کتاب) — Finance Coach
+Live demo: https://hisaabkitaab-pk.web.app
 
 > **v7.16 — built 2026-12-04** (Interim warm cream/bronze theme). v1 and v3.3 were run-tested on the developer's PC; v5.9 compiled there with no Dart errors on 2026-11-12; v7.16 passes `flutter analyze` in this VM (0 errors in lib/; the only error is the stale counter-template widget test, which predates the app), 138 tests pass, and `flutter build web`.
 
