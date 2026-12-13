@@ -34,6 +34,7 @@ import 'statistics_screen.dart';
 import 'theme_slider.dart';
 import 'udhar_list_screen.dart';
 import 'udhar_screen.dart';
+import 'zakat_calculator_screen.dart';
 import '../../../core/page_transitions.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -723,8 +724,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  @override
-
   /// Edit the account name from the avatar menu. v7.2: BOTH
   /// fields are always shown — Name in English and Name in Urdu
   /// — in BOTH language modes (the old Urdu-only gate hid the
@@ -790,6 +789,7 @@ class _HomeScreenState extends State<HomeScreen> {
     urController.dispose();
   }
 
+  @override
   Widget build(BuildContext context) {
     final store = context.watch<ExpenseStore>();
     final strings = store.strings;
@@ -1312,6 +1312,25 @@ class _HomeScreenState extends State<HomeScreen> {
                             Navigator.of(context).pop();
                             Navigator.of(context).push(
                               slideRoute(const HistoryScreen()),
+                            );
+                          },
+                        ),
+                        // Zakat Calculator (v7.17): cash, gold,
+                        // silver, trade goods, receivables and
+                        // debts against the gold or silver
+                        // nisab — here in the drawer, above
+                        // Backup & Export.
+                        ListTile(
+                          leading: const Icon(
+                            Icons.calculate_outlined,
+                          ),
+                          title: Text(strings.zakatCalculator),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            Navigator.of(context).push(
+                              slideRoute(
+                                const ZakatCalculatorScreen(),
+                              ),
                             );
                           },
                         ),

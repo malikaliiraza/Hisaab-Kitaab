@@ -186,7 +186,7 @@ class HistoryScreen extends StatelessWidget {
                                 ? const Color(0xFF450A0A)
                                 : const Color(0xFFFEE2E2),
                             foregroundColor: CashWiseTheme.danger,
-                            child: Icon(Icons.delete_outline),
+                            child: const Icon(Icons.delete_outline),
                           ),
                           title: Text(
                             (item['label'] as String?) ?? '',
