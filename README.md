@@ -1,7 +1,7 @@
 # Hisaab Kitaab (حساب کتاب) — Finance Coach
 Live demo: https://hisaabkitaab-pk.web.app
 
-> **v7.16 — built 2026-12-04** (Interim warm cream/bronze theme). v1 and v3.3 were run-tested on the developer's PC; v5.9 compiled there with no Dart errors on 2026-11-12; v7.16 passes `flutter analyze` in this VM (0 errors in lib/; the only error is the stale counter-template widget test, which predates the app), 138 tests pass, and `flutter build web`.
+> **v7.17 — built 2026-12-13** (Zakat Calculator). v1 and v3.3 were run-tested on the developer's PC; v5.9 compiled there with no Dart errors on 2026-11-12; v7.17 passes `flutter analyze` with 0 issues, all 157 tests pass, and `flutter build web --release` builds cleanly.
 
 A Flutter finance app for everyone, in their own language: offline-first expense tracking in English and Urdu, with a warm cream-and-bronze Interim theme in light and dark — flat blended cards, no glow, elegant serif headings.
 
@@ -20,10 +20,11 @@ A Flutter finance app for everyone, in their own language: offline-first expense
 - Existing expenses are kept when switching language — only the display changes.
 - *History: v2 (2026-11-09) originally shipped 8 languages, each with its own currency (English/USD, Urdu/PKR, Arabic/SAR, Hindi/INR, Spanish/EUR, French/EUR, Turkish/TRY, Chinese/CNY). The other 6 languages were removed in v4.6 at the user's choice — the app now targets a Pakistani audience in English and Urdu only.*
 
-## What is built now — v7.16
+## What is built now — v7.17
 
-Current state is v7.16. The bullets below are the version history — a few details changed again later (v4.9's plain numbers were reversed by v5.8's Rs.-always rule; Royal Blue was replaced by navy + brass, then by Deep Midnight Teal + Soft Pearl in v7.3, then by the warm cream-and-bronze Interim theme in v7.16).
+Current state is v7.17. The bullets below are the version history — a few details changed again later (v4.9's plain numbers were reversed by v5.8's Rs.-always rule; Royal Blue was replaced by navy + brass, then by Deep Midnight Teal + Soft Pearl in v7.3, then by the warm cream-and-bronze Interim theme in v7.16).
 
+- Complete v7.17 — **Zakat Calculator** — work out your zakat in English or Urdu, fully offline: cash in hand and bank, gold and silver by weight, business / trade goods, money owed to you, minus the debts you owe. Gold and silver rates are entered by you (the app never fetches or invents a live price), and you choose the nisab basis — gold (87.48 g) or silver (612.36 g). The result shows your total zakatable wealth, the nisab threshold, whether zakat is due, and the amount at 2.5%; below nisab it says so plainly, and until the chosen metal's rate is entered it asks for the rate instead of showing a wrong answer. Inputs and the nisab choice are saved on the device and included in backups (format version 10; older backups import as an empty calculator). Open it from the drawer menu, above Backup & Export. A note on the screen is honest about its limits: it is an estimate to help you calculate — consult a scholar for your exact situation. About updated to v7.17 (EN + UR).
 - Manual expense entry with categories: Food, Transport, Bills, Shopping, Health, Education, Other
 - Monthly budget (Rs.), editable from the home screen, with total spent and remaining balance
 - Overspend alert in the selected language when spending passes 80% and 100% of the budget
@@ -177,7 +178,9 @@ lib/
       udhar_entry.dart      # Loan Ledger entry (Receivable/Payable, due date/time, partial payments)
       recurring_rule.dart   # Recurring bill rule, v7.4 (day-of-month, lastPostedMonth guard)
       savings_goal.dart     # Savings goal, v7.4 (target, saved, optional deadline)
-    data/expense_store.dart # Offline storage (SharedPreferences) + locale + predictor + reminders + recurring auto-post, goals, backup/import, monthly report, PIN (v7.4)
+      zakat_inputs.dart     # Zakat Calculator inputs + nisab basis, v7.17
+    data/expense_store.dart # Offline storage (SharedPreferences) + locale + predictor + reminders + recurring auto-post, goals, backup/import, monthly report, PIN (v7.4), zakat inputs (v7.17)
+    data/zakat_calculator.dart # Zakat math (nisab, 2.5%, input parsing), pure Dart, v7.17
     presentation/
       home_screen.dart      # Home: welcome, summary, quick actions, reminders
       budget_screen.dart / budget_home_screen.dart # Budget home + set-budget screen
@@ -197,6 +200,7 @@ lib/
       savings_goal_sheet.dart   # Add / edit a savings goal, v7.4
       savings_goals_section.dart # Savings goals on Home (progress ring), v7.4
       monthly_report_screen.dart # Monthly report + share, v7.4
+      zakat_calculator_screen.dart # Zakat Calculator (drawer), v7.17
   features/auth/presentation/
     pin_lock_screen.dart    # 4-digit PIN lock screen, v7.4
 ```

@@ -1,7 +1,7 @@
 name: cashwise_ai
 description: "Hisaab Kitaab — Flutter finance coach: offline expenses, cash-flow predictor, Loan Ledger with reminders, English/Urdu, Rs. amounts."
 publish_to: 'none'
-version: 0.1.0+1
+version: 7.17.0+2
 
 environment:
   sdk: ^3.0.0
