@@ -192,7 +192,6 @@ String _transliterateWord(String word) {
   final w = word.toLowerCase();
   final out = StringBuffer();
   var i = 0;
-  String? previousLetter;
   while (i < w.length) {
     // Collapse doubled consonants (ss → س, ll → ل).
     if (i > 0 &&
@@ -208,7 +207,6 @@ String _transliterateWord(String word) {
       final mapped = _digraphs[two];
       if (mapped != null) {
         out.write(mapped);
-        previousLetter = two;
         i += 2;
         continue;
       }
@@ -243,14 +241,12 @@ String _transliterateWord(String word) {
           out.write('ا');
         }
       }
-      previousLetter = c;
       i++;
       continue;
     }
     final mapped = _consonants[c];
     if (mapped != null) {
       out.write(mapped);
-      previousLetter = c;
     }
     // Anything else (digits, punctuation) passes through.
     else {

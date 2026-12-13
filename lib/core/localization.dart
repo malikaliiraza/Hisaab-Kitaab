@@ -404,6 +404,30 @@ class AppLocale {
   String get noCustomCategories => _get('noCustomCategories');
   String get builtInCategories => _get('builtInCategories');
   String get yourCategories => _get('yourCategories');
+  // Zakat Calculator (v7.17): user-entered gold/silver rates,
+  // gold or silver nisab basis, 2.5% when at/above nisab.
+  String get zakatCalculator => _get('zakatCalculator');
+  String get zakatIntro => _get('zakatIntro');
+  String get zakatCash => _get('zakatCash');
+  String get zakatGoldWeight => _get('zakatGoldWeight');
+  String get zakatGoldRate => _get('zakatGoldRate');
+  String get zakatSilverWeight => _get('zakatSilverWeight');
+  String get zakatSilverRate => _get('zakatSilverRate');
+  String get zakatTradeGoods => _get('zakatTradeGoods');
+  String get zakatReceivables => _get('zakatReceivables');
+  String get zakatDebts => _get('zakatDebts');
+  String get zakatNisabBasis => _get('zakatNisabBasis');
+  String get zakatGoldNisab => _get('zakatGoldNisab');
+  String get zakatSilverNisab => _get('zakatSilverNisab');
+  String get zakatWealth => _get('zakatWealth');
+  String get zakatNisabThreshold => _get('zakatNisabThreshold');
+  String get zakatDue => _get('zakatDue');
+  String get zakatBelowNisab => _get('zakatBelowNisab');
+  String get zakatAmount => _get('zakatAmount');
+  String get zakatEnterGoldRate => _get('zakatEnterGoldRate');
+  String get zakatEnterSilverRate => _get('zakatEnterSilverRate');
+  String get zakatInvalidNumber => _get('zakatInvalidNumber');
+  String get zakatDisclaimer => _get('zakatDisclaimer');
 
   /// e.g. "Monthly budget updated to $500." — {amount} is replaced with
   /// the already-formatted amount, so no language mixing is introduced.
@@ -562,15 +586,15 @@ const List<AppLocale> appLocales = [
       'aboutDescription':
           'Hisaab Kitaab is a personal finance companion built for everyday money in Pakistan. Set monthly budgets \u2014 one or several \u2014 track every expense by category, lend and borrow with due dates, times and partial payments in the Loan Ledger, and set your own reminders for any payment — the app only ever reminds you when you asked it to. A local cash-flow predictor shows when your budget will run out, before it happens. Everything works offline, in English or Urdu, with your data staying on your device.',
       'aboutFeatures':
-          '\u2022 Monthly budgets \u2014 named by you, each with its own screen, expenses and alerts\n\u2022 Expenses \u2014 categories, search, filters and a pie chart of where the money goes\n\u2022 Loan Ledger \u2014 Receivables and Payables, due dates and times, partial payments, full history\n\u2022 Reminders \u2014 only the ones you set yourself, for any payment or budget, always in the future — plus a Bin that keeps deleted items for 30 days\n\u2022 AI cash-flow predictor \u2014 daily average, projected month-end spend and run-out date\n\u2022 English and Urdu \u2014 full translation, Urdu script throughout, right-to-left layout\n\u2022 Warm cream-and-bronze Interim theme in light and dark — flat blended cards with a thin warm border, no glow, serif headings — and a wallet welcome every time the app opens\n\u2022 Recurring expenses \u2014 monthly bills post themselves on the day you choose, once a month, never twice\n\u2022 Backup & Export \u2014 the whole app as one JSON backup, expenses as a CSV, and import to restore it\n\u2022 Savings goals \u2014 a target, a progress ring, and Add money that really moves the money out of your budget\n\u2022 Monthly report \u2014 this month\u2019s spending, top category, budget vs actual and loan movement, shareable as text\n\u2022 PIN lock \u2014 an optional 4-digit PIN on app start (only its hash is stored, never the PIN itself)\n\u2022 Continue with Google \u2014 sign in with your Google account, no password to remember\n\u2022 Works fully offline \u2014 no account, no server, no internet needed\n\u2022 Monthly spending trend \u2014 a bar chart of the last 6 months, and a month-over-month comparison\n\u2022 Per-category monthly caps \u2014 a monthly limit per category, with a warning when you pass it\n\u2022 Yearly overview \u2014 this year at a glance: total, average per active month, highest and lowest months\n\u2022 Duplicate expense \u2014 copy any expense as a new one dated today\n\u2022 Find expenses fast \u2014 search by title or category, filter by category and sort by date or amount, on a budget\u2019s own screen, and share just the filtered list as a CSV\n\u2022 Custom expense categories \u2014 add your own categories, rename or delete them, and use them in expenses, recurring bills, filters and caps\n\u2022 Pause or resume recurring bills \u2014 pause a bill so it never posts while paused, and see the next posting date on every rule\n\u2022 Expense notes \u2014 an optional note on any expense, shown on its detail page, searchable, and included in the CSV export',
+          '\u2022 Monthly budgets \u2014 named by you, each with its own screen, expenses and alerts\n\u2022 Expenses \u2014 categories, search, filters and a pie chart of where the money goes\n\u2022 Loan Ledger \u2014 Receivables and Payables, due dates and times, partial payments, full history\n\u2022 Reminders \u2014 only the ones you set yourself, for any payment or budget, always in the future — plus a Bin that keeps deleted items for 30 days\n\u2022 AI cash-flow predictor \u2014 daily average, projected month-end spend and run-out date\n\u2022 English and Urdu \u2014 full translation, Urdu script throughout, right-to-left layout\n\u2022 Warm cream-and-bronze Interim theme in light and dark — flat blended cards with a thin warm border, no glow, serif headings — and a wallet welcome every time the app opens\n\u2022 Recurring expenses \u2014 monthly bills post themselves on the day you choose, once a month, never twice\n\u2022 Backup & Export \u2014 the whole app as one JSON backup, expenses as a CSV, and import to restore it\n\u2022 Savings goals \u2014 a target, a progress ring, and Add money that really moves the money out of your budget\n\u2022 Monthly report \u2014 this month\u2019s spending, top category, budget vs actual and loan movement, shareable as text\n\u2022 PIN lock \u2014 an optional 4-digit PIN on app start (only its hash is stored, never the PIN itself)\n\u2022 Continue with Google \u2014 sign in with your Google account, no password to remember\n\u2022 Works fully offline \u2014 no account, no server, no internet needed\n\u2022 Monthly spending trend \u2014 a bar chart of the last 6 months, and a month-over-month comparison\n\u2022 Per-category monthly caps \u2014 a monthly limit per category, with a warning when you pass it\n\u2022 Yearly overview \u2014 this year at a glance: total, average per active month, highest and lowest months\n\u2022 Duplicate expense \u2014 copy any expense as a new one dated today\n\u2022 Find expenses fast \u2014 search by title or category, filter by category and sort by date or amount, on a budget\u2019s own screen, and share just the filtered list as a CSV\n\u2022 Custom expense categories \u2014 add your own categories, rename or delete them, and use them in expenses, recurring bills, filters and caps\n\u2022 Pause or resume recurring bills \u2014 pause a bill so it never posts while paused, and see the next posting date on every rule\n\u2022 Expense notes \u2014 an optional note on any expense, shown on its detail page, searchable, and included in the CSV export\n\u2022 Zakat Calculator \u2014 cash, gold, silver, trade goods, receivables and debts against the gold (87.48 g) or silver (612.36 g) nisab, with metal rates you enter yourself',
       'aboutDeveloperTitle': 'About the developer',
       'aboutDeveloper':
           'Hisaab Kitaab is built by Malik Ali Raza — a Flutter & Web Developer and Software Engineering student at Riphah International University, Sahiwal. He builds real apps people actually use, with clean architecture, and is open to internships and freelance work.',
       'aboutPrivacy':
           'Privacy: your budgets, expenses and loans are stored only on this device. Hisaab Kitaab never uploads your financial data anywhere.',
-      'whatsNew': "What's new in v7.16",
+      'whatsNew': "What's new in v7.17",
       'whatsNewText':
-          '• Warm cream-and-bronze Interim theme — light and dark, flat blended cards with a thin warm border, no glow, and elegant serif headings',
+          '• Zakat Calculator — cash, gold, silver, trade goods, receivables and debts, with gold or silver nisab and your own metal rates, saved on your device',
       'paymentTime': 'Payment time',
       'history': 'History',
       'editBudget': 'Edit budget',
@@ -667,7 +691,7 @@ const List<AppLocale> appLocales = [
       'importFailed':
           'Could not import this file. Check that it is a Hisaab Kitaab backup.',
       'backupInfo':
-          'The backup holds everything — budgets, expenses, loans, reminders, recurring expenses, savings goals and category caps. Your password is never included.',
+          'The backup holds everything — budgets, expenses, loans, reminders, recurring expenses, savings goals, category caps and your Zakat Calculator inputs. Your password is never included.',
       'importCsv': 'Import expenses (CSV)',
       'csvImportTitle': 'Import CSV',
       'chooseCsvFile': 'Choose CSV file',
@@ -768,6 +792,32 @@ const List<AppLocale> appLocales = [
       'noCustomCategories': 'No custom categories yet — add one above.',
       'builtInCategories': 'Built-in',
       'yourCategories': 'Your categories',
+      'zakatCalculator': 'Zakat Calculator',
+      'zakatIntro':
+          'Enter what you own and owe. Gold and silver rates are yours to enter \u2014 check today\u2019s rate and type it in.',
+      'zakatCash': 'Cash in hand and bank (Rs.)',
+      'zakatGoldWeight': 'Gold weight (grams)',
+      'zakatGoldRate': 'Gold rate per gram (Rs.)',
+      'zakatSilverWeight': 'Silver weight (grams)',
+      'zakatSilverRate': 'Silver rate per gram (Rs.)',
+      'zakatTradeGoods': 'Business / trade goods value (Rs.)',
+      'zakatReceivables': 'Money owed to you (Rs.)',
+      'zakatDebts': 'Debts you owe (Rs.)',
+      'zakatNisabBasis': 'Nisab basis',
+      'zakatGoldNisab': 'Gold nisab (87.48 g)',
+      'zakatSilverNisab': 'Silver nisab (612.36 g)',
+      'zakatWealth': 'Total zakatable wealth',
+      'zakatNisabThreshold': 'Nisab threshold',
+      'zakatDue': 'Zakat is due',
+      'zakatBelowNisab': 'Below nisab \u2014 no zakat due',
+      'zakatAmount': 'Zakat amount (2.5%)',
+      'zakatEnterGoldRate':
+          'Enter the gold rate per gram to see your result.',
+      'zakatEnterSilverRate':
+          'Enter the silver rate per gram to see your result.',
+      'zakatInvalidNumber': 'Enter a valid number (0 or more).',
+      'zakatDisclaimer':
+          'This is an estimate to help you calculate. Please consult a scholar for your exact situation.',
       'cashFlowPrediction': 'Cash-flow prediction',
       'projectedMonthEnd': 'Projected month-end spend',
       'dailyAverage': 'Daily average',
@@ -934,15 +984,15 @@ const List<AppLocale> appLocales = [
       'aboutDescription':
           'حساب کتاب پاکستان میں روزمرہ کے پیسوں کے لیے بنایا گیا ذاتی مالی ساتھی ہے۔ ایک یا کئی ماہانہ بجٹ بنائیں، ہر خرچ کو زمرے کے حساب سے ٹریک کریں، ادھار کھاتے میں مقررہ تاریخ، وقت اور جزوی ادائیگیوں کے ساتھ پیسے دیں اور لیں، اور کسی بھی ادائیگی کے لیے اپنی یاد دہانی لگائیں — ایپ صرف تب یاد دلائے گی جب آپ نے کہا ہو۔ مقامی کیش فلو پیش گوئی بتاتی ہے کہ بجٹ کب ختم ہوگا — ختم ہونے سے پہلے۔ سب کچھ آف لائن کام کرتا ہے، انگریزی یا اردو میں، اور آپ کا ڈیٹا آپ کے آلے پر ہی رہتا ہے۔',
       'aboutFeatures':
-          '• ماہانہ بجٹ — اپنے نام والے کئی بجٹ، ہر ایک کی اپنی اسکرین، خرچے اور الرٹس\n• خرچے — زمرے، تلاش، فلٹر اور پائی چارٹ جس سے پتا چلے پیسہ کہاں گیا\n• ادھار کھاتہ — وصولیاں اور ادائیگیاں، مقررہ تاریخ و وقت، جزوی ادائیگیاں، مکمل تاریخ\n• یاد دہانیاں — صرف آپ کی لگائی ہوئی یاد دہانیاں، کسی بھی ادائیگی یا بجٹ کے لیے، ہمیشہ مستقبل میں — اور بن جو حذف شدہ اشیاء 30 دن رکھتا ہے\n• اے آئی کیش فلو پیش گوئی — روزانہ اوسط، مہینے کے آخر کا تخمینہ اور بجٹ ختم ہونے کی تاریخ\n• انگریزی اور اردو — مکمل ترجمہ، ہر جگہ اردو رسم الخط، دائیں سے بائیں ترتیب\n• گرم کریم اور کانسی والا تھیم، ہلکا اور گہرا — چپٹے کارڈز جو صفحے میں گھلے ملے، کوئی چمک نہیں، سرخیاں — اور ہر بار ایپ کھلنے پر والٹ خوش آمدید\n• بار بار آنے والے خرچے — ماہانہ بل آپ کی منتخب تاریخ پر خود بخود شامل ہو جاتے ہیں، مہینے میں ایک بار، کبھی دو بار نہیں\n• بیک اپ اور ایکسپورٹ — پوری ایپ ایک JSON بیک اپ میں، خرچے CSV میں، اور بحالی کے لیے بیک اپ درآمد کریں\n• بچت کے اہداف — ہدف، پیش رفت کا دائرہ، اور رقم شامل کرنا جو پیسے کو واقعی آپ کے بجٹ سے نکال دیتا ہے\n• ماہانہ رپورٹ — اس مہینے کا خرچ، سب سے زیادہ خرچ، بجٹ بمقابلہ اصل خرچ اور ادھار کی نقل و حرکت، متن کے طور پر شیئر کریں\n• پن لاک — ایپ کھلنے پر اختیاری 4 ہندسوں کا پن (صرف اس کا ہیش محفوظ ہوتا ہے، پن خود کبھی نہیں)\n• گوگل سے سائن ان — اپنے گوگل اکاؤنٹ سے سائن ان کریں، پاس ورڈ یاد رکھنے کی ضرورت نہیں\n• مکمل طور پر آف لائن — نہ اکاؤنٹ، نہ سرور، نہ انٹرنیٹ کی ضرورت\n• ماہانہ خرچ کا رجحان — پچھلے 6 مہینوں کا بار چارٹ اور مہینے کا موازنہ\n• فی زمرہ ماہانہ حد — ہر زمرے کے لیے ماہانہ حد، حد پار کرنے پر انتباہ کے ساتھ\\n• سال کا جائزہ — اس سال ایک نظر میں: کل خرچ، اوسط فی مہینہ، سب سے زیادہ اور سب سے کم خرچ والے مہینے\\n• خرچہ نقل کریں — کسی بھی خرچے کو آج کی تاریخ کے ساتھ دوبارہ شامل کریں\n• اخراجات تیزی سے تلاش کریں — عنوان یا زمرے کے لحاظ سے تلاش کریں، زمرے کے لحاظ سے فلٹر کریں اور تاریخ یا رقم کے لحاظ سے ترتیب دیں، بجٹ کی اپنی اسکرین پر، اور صرف فلٹر شدہ فہرست CSV کے طور پر شیئر کریں\n• ذاتی خرچ کے زمرے — اپنے زمرے شامل کریں، ان کا نام بدلیں یا حذف کریں، اور انہیں خرچوں، بار بار آنے والے بلوں، فلٹر اور حدود میں استعمال کریں\n• بار بار آنے والے بل روکیں یا دوبارہ شروع کریں — روکا ہوا بل اس وقت تک شامل نہیں ہوگا جب تک آپ اسے دوبارہ شروع نہ کریں، اور ہر بل کی اگلی تاریخ دیکھیں\n• خرچے پر نوٹ — کسی بھی خرچے کے ساتھ اختیاری نوٹ، اس کی تفصیل میں نظر آتا ہے، تلاش کیا جا سکتا ہے، اور CSV میں شامل ہوتا ہے',
+          '• ماہانہ بجٹ — اپنے نام والے کئی بجٹ، ہر ایک کی اپنی اسکرین، خرچے اور الرٹس\n• خرچے — زمرے، تلاش، فلٹر اور پائی چارٹ جس سے پتا چلے پیسہ کہاں گیا\n• ادھار کھاتہ — وصولیاں اور ادائیگیاں، مقررہ تاریخ و وقت، جزوی ادائیگیاں، مکمل تاریخ\n• یاد دہانیاں — صرف آپ کی لگائی ہوئی یاد دہانیاں، کسی بھی ادائیگی یا بجٹ کے لیے، ہمیشہ مستقبل میں — اور بن جو حذف شدہ اشیاء 30 دن رکھتا ہے\n• اے آئی کیش فلو پیش گوئی — روزانہ اوسط، مہینے کے آخر کا تخمینہ اور بجٹ ختم ہونے کی تاریخ\n• انگریزی اور اردو — مکمل ترجمہ، ہر جگہ اردو رسم الخط، دائیں سے بائیں ترتیب\n• گرم کریم اور کانسی والا تھیم، ہلکا اور گہرا — چپٹے کارڈز جو صفحے میں گھلے ملے، کوئی چمک نہیں، سرخیاں — اور ہر بار ایپ کھلنے پر والٹ خوش آمدید\n• بار بار آنے والے خرچے — ماہانہ بل آپ کی منتخب تاریخ پر خود بخود شامل ہو جاتے ہیں، مہینے میں ایک بار، کبھی دو بار نہیں\n• بیک اپ اور ایکسپورٹ — پوری ایپ ایک JSON بیک اپ میں، خرچے CSV میں، اور بحالی کے لیے بیک اپ درآمد کریں\n• بچت کے اہداف — ہدف، پیش رفت کا دائرہ، اور رقم شامل کرنا جو پیسے کو واقعی آپ کے بجٹ سے نکال دیتا ہے\n• ماہانہ رپورٹ — اس مہینے کا خرچ، سب سے زیادہ خرچ، بجٹ بمقابلہ اصل خرچ اور ادھار کی نقل و حرکت، متن کے طور پر شیئر کریں\n• پن لاک — ایپ کھلنے پر اختیاری 4 ہندسوں کا پن (صرف اس کا ہیش محفوظ ہوتا ہے، پن خود کبھی نہیں)\n• گوگل سے سائن ان — اپنے گوگل اکاؤنٹ سے سائن ان کریں، پاس ورڈ یاد رکھنے کی ضرورت نہیں\n• مکمل طور پر آف لائن — نہ اکاؤنٹ، نہ سرور، نہ انٹرنیٹ کی ضرورت\n• ماہانہ خرچ کا رجحان — پچھلے 6 مہینوں کا بار چارٹ اور مہینے کا موازنہ\n• فی زمرہ ماہانہ حد — ہر زمرے کے لیے ماہانہ حد، حد پار کرنے پر انتباہ کے ساتھ\\n• سال کا جائزہ — اس سال ایک نظر میں: کل خرچ، اوسط فی مہینہ، سب سے زیادہ اور سب سے کم خرچ والے مہینے\\n• خرچہ نقل کریں — کسی بھی خرچے کو آج کی تاریخ کے ساتھ دوبارہ شامل کریں\n• اخراجات تیزی سے تلاش کریں — عنوان یا زمرے کے لحاظ سے تلاش کریں، زمرے کے لحاظ سے فلٹر کریں اور تاریخ یا رقم کے لحاظ سے ترتیب دیں، بجٹ کی اپنی اسکرین پر، اور صرف فلٹر شدہ فہرست CSV کے طور پر شیئر کریں\n• ذاتی خرچ کے زمرے — اپنے زمرے شامل کریں، ان کا نام بدلیں یا حذف کریں، اور انہیں خرچوں، بار بار آنے والے بلوں، فلٹر اور حدود میں استعمال کریں\n• بار بار آنے والے بل روکیں یا دوبارہ شروع کریں — روکا ہوا بل اس وقت تک شامل نہیں ہوگا جب تک آپ اسے دوبارہ شروع نہ کریں، اور ہر بل کی اگلی تاریخ دیکھیں\n• خرچے پر نوٹ — کسی بھی خرچے کے ساتھ اختیاری نوٹ، اس کی تفصیل میں نظر آتا ہے، تلاش کیا جا سکتا ہے، اور CSV میں شامل ہوتا ہے\n• زکوٰۃ کیلکولیٹر — نقد رقم، سونا، چاندی، کاروباری مال، وصولیاں اور قرض، سونے (87.48 گرام) یا چاندی (612.36 گرام) کے نصاب کے مقابلے میں، دھاتوں کی قیمت آپ خود درج کرتے ہیں',
       'aboutDeveloperTitle': 'ڈویلپر کے بارے میں',
       'aboutDeveloper':
           'حساب کتاب ملک علی رضا نے بنائی ہے — ایک Flutter اور Web Developer اور Riphah International University, Sahiwal میں Software Engineering کے طالب علم۔ وہ صاف architecture کے ساتھ حقیقی ایپس بناتے ہیں جو لوگ واقعی استعمال کرتے ہیں، اور انٹرنشپ اور فری لانس کام کے لیے دستیاب ہیں۔',
       'aboutPrivacy':
           'رازداری: آپ کے بجٹ، خرچے اور قرض صرف اس آلے پر محفوظ ہوتے ہیں۔ حساب کتاب آپ کا مالی ڈیٹا کہیں بھی نہیں بھیجتا۔',
-      'whatsNew': 'v7.16 میں نیا کیا ہے',
+      'whatsNew': 'v7.17 میں نیا کیا ہے',
       'whatsNewText':
-          '• گرم کریم اور کانسی والا نیا تھیم — ہلکا اور گہرا دونوں، کارڈز صفحے میں گھلے ملے، کوئی چمک نہیں، اور خوبصورت سرخیاں',
+          '• زکوٰۃ کیلکولیٹر — نقد رقم، سونا، چاندی، کاروباری مال، وصولیاں اور قرض، سونے یا چاندی کے نصاب اور آپ کی اپنی درج کردہ قیمتوں کے ساتھ، آپ کے آلے پر محفوظ',
       'paymentTime': 'ادائیگی کا وقت',
       'history': 'تاریخ',
       'editBudget': 'بجٹ بدلیں',
@@ -1039,7 +1089,7 @@ const List<AppLocale> appLocales = [
       'importFailed':
           'یہ فائل درآمد نہیں ہو سکی۔ یقین کریں کہ یہ حساب کتاب کا بیک اپ ہے۔',
       'backupInfo':
-          'بیک اپ میں سب کچھ ہوتا ہے — بجٹ، خرچے، ادھار، یاد دہانیاں، بار بار آنے والے خرچے، بچت کے اہداف اور زمرہ جات کی حدیں۔ آپ کا پاس ورڈ کبھی شامل نہیں ہوتا۔',
+          'بیک اپ میں سب کچھ ہوتا ہے — بجٹ، خرچے، ادھار، یاد دہانیاں، بار بار آنے والے خرچے، بچت کے اہداف، زمرہ جات کی حدیں اور آپ کے زکوٰۃ کیلکولیٹر کے اعداد۔ آپ کا پاس ورڈ کبھی شامل نہیں ہوتا۔',
       'importCsv': 'اخراجات درآمد کریں (CSV)',
       'csvImportTitle': 'CSV درآمد کریں',
       'chooseCsvFile': 'CSV فائل چنیں',
@@ -1139,6 +1189,32 @@ const List<AppLocale> appLocales = [
           'ابھی کوئی ذاتی زمرہ نہیں — اوپر سے ایک شامل کریں۔',
       'builtInCategories': 'پہلے سے موجود',
       'yourCategories': 'آپ کے زمرے',
+      'zakatCalculator': 'زکوٰۃ کیلکولیٹر',
+      'zakatIntro':
+          'جو کچھ آپ کے پاس ہے اور جو آپ پر واجب ہے، وہ درج کریں۔ سونے اور چاندی کی قیمت آپ خود درج کریں — آج کی قیمت دیکھ کر لکھیں۔',
+      'zakatCash': 'نقد رقم اور بینک بیلنس (روپے)',
+      'zakatGoldWeight': 'سونے کا وزن (گرام)',
+      'zakatGoldRate': 'سونے کی قیمت فی گرام (روپے)',
+      'zakatSilverWeight': 'چاندی کا وزن (گرام)',
+      'zakatSilverRate': 'چاندی کی قیمت فی گرام (روپے)',
+      'zakatTradeGoods': 'کاروباری مال کی قیمت (روپے)',
+      'zakatReceivables': 'جو رقم آپ کو ملنی ہے (روپے)',
+      'zakatDebts': 'جو قرض آپ نے دینا ہے (روپے)',
+      'zakatNisabBasis': 'نصاب کی بنیاد',
+      'zakatGoldNisab': 'سونے کا نصاب (87.48 گرام)',
+      'zakatSilverNisab': 'چاندی کا نصاب (612.36 گرام)',
+      'zakatWealth': 'کل قابلِ زکوٰۃ مال',
+      'zakatNisabThreshold': 'نصاب کی حد',
+      'zakatDue': 'زکوٰۃ واجب ہے',
+      'zakatBelowNisab': 'نصاب سے کم ہے — زکوٰۃ واجب نہیں',
+      'zakatAmount': 'زکوٰۃ کی رقم (2.5٪)',
+      'zakatEnterGoldRate':
+          'نتیجہ دیکھنے کے لیے سونے کی فی گرام قیمت درج کریں۔',
+      'zakatEnterSilverRate':
+          'نتیجہ دیکھنے کے لیے چاندی کی فی گرام قیمت درج کریں۔',
+      'zakatInvalidNumber': 'درست عدد درج کریں (0 یا اس سے زیادہ)۔',
+      'zakatDisclaimer':
+          'یہ حساب میں مدد کے لیے ایک اندازہ ہے۔ اپنی درست صورتِ حال کے لیے کسی عالم سے مشورہ کریں۔',
       'cashFlowPrediction': 'نقد بہاؤ کی پیش گوئی',
       'projectedMonthEnd': 'مہینے کے آخر تک متوقع خرچ',
       'dailyAverage': 'یومیہ اوسط',
