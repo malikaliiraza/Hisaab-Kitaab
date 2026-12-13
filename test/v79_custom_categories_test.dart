@@ -200,7 +200,7 @@ void main() {
     await addExpense(
         store, 'e1', 2000, 'Gym', DateTime(2026, 11, 20));
     final json = store.exportBackupJson();
-    expect(json, contains('"version":9'));
+    expect(json, contains('"version":10')); // v7.17 backup format
     expect(json, contains('"customCategories":["Gym"]'));
 
     SharedPreferences.setMockInitialValues({});
