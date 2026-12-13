@@ -13,6 +13,7 @@ import '../models/expense.dart';
 import '../models/recurring_rule.dart';
 import '../models/savings_goal.dart';
 import '../models/udhar_entry.dart';
+import '../models/zakat_inputs.dart';
 
 /// Offline-first local store. v2 keeps all data on the device.
 /// Firebase sync is a roadmap feature, not part of v2.
@@ -49,6 +50,8 @@ class ExpenseStore extends ChangeNotifier {
   // v7.4 (stretch): optional 4-digit PIN lock — only the
   // SHA-256 hash is stored, never the PIN itself.
   static const _pinKey = 'cashwise_pin_v1';
+  // v7.17: Zakat Calculator inputs (incl. nisab basis).
+  static const _zakatKey = 'cashwise_zakat_v1';
 
   /// The Bin keeps a deleted item for 30 days, then it is gone
   /// for good (v7.0).
@@ -773,14 +776,14 @@ class ExpenseStore extends ChangeNotifier {
   // device). Import replaces the current data, only after
   // the user confirms in the UI.
 
-  /// The whole app as one JSON document (version 9 = v7.9
-  /// format: expenses, budgets, udhar, reminders, recurring
-  /// rules, savings goals, category caps and custom
-  /// categories).
+  /// The whole app as one JSON document (version 10 =
+  /// v7.17 format: expenses, budgets, udhar, reminders,
+  /// recurring rules, savings goals, category caps, custom
+  /// categories and Zakat Calculator inputs).
   String exportBackupJson() {
     final data = {
       'app': 'Hisaab Kitaab',
-      'version': 9,
+      'version': 10,
       'exportedAt': DateTime.now().toIso8601String(),
       'locale': _locale.code,
       'darkMode': _isDarkMode,
@@ -798,6 +801,7 @@ class ExpenseStore extends ChangeNotifier {
       'categoryCaps':
           _categoryCaps.map((c) => c.toJson()).toList(),
       'customCategories': _customCategories,
+      'zakatInputs': _zakatInputs.toJson(),
     };
     return jsonEncode(data);
   }
@@ -881,6 +885,12 @@ class ExpenseStore extends ChangeNotifier {
           (decoded['customCategories'] as List<dynamic>? ?? [])
               .map((e) => e as String)
               .toList();
+      // v7.17: older backups have no zakat inputs — they
+      // import as an empty calculator, exactly as saved.
+      final zakatRaw = decoded['zakatInputs'];
+      final zakatInputs = zakatRaw is Map<String, dynamic>
+          ? ZakatInputs.fromJson(zakatRaw)
+          : ZakatInputs();
       final localeCode = decoded['locale'] as String?;
       final activeId = decoded['activeBudgetId'] as String?;
 
@@ -908,6 +918,7 @@ class ExpenseStore extends ChangeNotifier {
       _customCategories
         ..clear()
         ..addAll(customCategories);
+      _zakatInputs = zakatInputs;
       if (localeCode != null) _locale = localeByCode(localeCode);
       if (decoded['darkMode'] is bool) {
         _isDarkMode = decoded['darkMode'] as bool;
@@ -1521,6 +1532,25 @@ class ExpenseStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  // --- Zakat Calculator (v7.17) ---
+  // The inputs (and the gold/silver nisab choice) live on
+  // the device like everything else, so they survive a
+  // restart. Metal rates are whatever the user typed — the
+  // app never fetches or invents a price.
+  ZakatInputs _zakatInputs = ZakatInputs();
+
+  ZakatInputs get zakatInputs => _zakatInputs;
+
+  /// Save new calculator inputs. Only the zakat key is
+  /// written, so typing in the calculator never rewrites
+  /// the whole store; the regular _save() also carries it.
+  Future<void> updateZakatInputs(ZakatInputs inputs) async {
+    _zakatInputs = inputs;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_zakatKey, jsonEncode(inputs.toJson()));
+    notifyListeners();
+  }
+
   /// The currently selected language / country / currency profile.
   AppLocale get locale => _locale;
 
@@ -1757,6 +1787,20 @@ class ExpenseStore extends ChangeNotifier {
     _customCategories
       ..clear()
       ..addAll(prefs.getStringList(_customCategoriesKey) ?? []);
+    // v7.17: Zakat Calculator inputs — empty (all zero, gold
+    // basis) until the user first uses the calculator. A
+    // damaged value loads as empty instead of crashing.
+    final rawZakat = prefs.getString(_zakatKey);
+    if (rawZakat != null && rawZakat.isNotEmpty) {
+      try {
+        final decoded = jsonDecode(rawZakat);
+        if (decoded is Map<String, dynamic>) {
+          _zakatInputs = ZakatInputs.fromJson(decoded);
+        }
+      } catch (_) {
+        _zakatInputs = ZakatInputs();
+      }
+    }
     // Auto-post this month's due recurring bills (v7.4) —
     // once per cycle only, guarded by lastPostedMonth.
     if (postDueRecurring() > 0) {
@@ -1814,6 +1858,8 @@ class ExpenseStore extends ChangeNotifier {
     );
     await prefs.setStringList(
         _customCategoriesKey, _customCategories);
+    await prefs.setString(
+        _zakatKey, jsonEncode(_zakatInputs.toJson()));
   }
 
   /// True once a monthly budget is set. Adding an expense without
